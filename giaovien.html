@@ -152,6 +152,11 @@
             <span id="badge-count-kttx1" class="bg-indigo-900 text-white text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
           </button>
 
+          <button id="btn-quick-hk1" onclick="switchLesson('hk1')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 bg-amber-400 text-slate-950 ring-2 ring-amber-300 font-black shadow-md">
+            <span>🎓</span> <span>Đề ôn HK1</span>
+            <span id="badge-count-hk1" class="bg-indigo-900 text-white text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
+          </button>
+
           <button id="btn-quick-kttx2" onclick="switchLesson('kttx2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 bg-indigo-800/80 hover:bg-indigo-700 text-white">
             <span>📝</span> <span>KTTX 2</span>
             <span id="badge-count-kttx2" class="bg-amber-400 text-slate-950 text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
@@ -610,6 +615,7 @@
       { id: 'ktpl', code: 'ĐGK', title: "Đề Ôn tập Giữa HK1 - Môn KTPL", short: "Đề GK", fileCode: "OnTap_GiuaKy1_KTPL", isExam: true },
       { id: 'kttx1', code: 'TX1', title: "Kiểm tra thường xuyên 1 (KTTX 1)", short: "KTTX 1", fileCode: "KTTX1", isExam: true },
       { id: 'kttx2', code: 'TX2', title: "Kiểm tra thường xuyên 2 (KTTX 2)", short: "KTTX 2", fileCode: "KTTX2", isExam: true },
+      { id: 'hk1', code: 'HK1', title: "Đề Ôn tập Học kì I (Bài 1 - Bài 7)", short: "Đề HK1", fileCode: "OnTap_HocKi1", isExam: true },
       ...ALL_16_LESSONS
     ];
 
@@ -617,6 +623,7 @@
       if (lessonId === 'ktpl') return MATRIX_ASSESSMENTS[0];
       if (lessonId === 'kttx1') return MATRIX_ASSESSMENTS[1];
       if (lessonId === 'kttx2') return MATRIX_ASSESSMENTS[2];
+      if (lessonId === 'hk1') return MATRIX_ASSESSMENTS.find(a => a.id === 'hk1');
       const parsed = parseInt(lessonId, 10);
       return ALL_16_LESSONS.find(l => l.id === parsed) || {
         id: lessonId,
@@ -641,7 +648,7 @@
         if (u === 'all') {
           currentActiveLessonId = 'ALL';
           currentMainViewTab = 'matrix';
-        } else if (u === 'ktpl' || u === 'kttx2' || u === 'kttx1') {
+        } else if (u === 'ktpl' || u === 'hk1' || u === 'kttx2' || u === 'kttx1') {
           currentActiveLessonId = u;
           currentMainViewTab = 'gradebook';
         } else {
@@ -678,7 +685,426 @@
     }
 
 
-const EXAM_BANK_KTPL = [
+const EXAM_BANK_HK1 = [
+  {
+    "qNum": 1,
+    "q": "Theo số liệu thống kê, tuổi thọ trung bình của người Việt Nam là 74,5 tuổi, tỉ lệ người dân biết chữ đạt 95,8% và thu nhập bình quân đầu người đạt 4.700 USD. Các số liệu trên là căn cứ để tính chỉ tiêu nào sau đây?",
+    "options": [
+      "Tốc độ tăng trưởng kinh tế.",
+      "Chỉ số phát triển con người.",
+      "Tỉ lệ hộ nghèo đa chiều.",
+      "Hệ số bất bình đẳng thu nhập."
+    ],
+    "answer": 1,
+    "exp": "Chỉ số phát triển con người (HDI) được tính dựa trên 3 tiêu chí: sức khoẻ (tuổi thọ trung bình), giáo dục (tỉ lệ biết chữ, số năm đi học) và thu nhập bình quân đầu người."
+  },
+  {
+    "qNum": 2,
+    "q": "Nguyên tắc nào sau đây của Tổ chức Thương mại Thế giới yêu cầu các nước thành viên đối xử bình đẳng giữa hàng hóa nhập khẩu và hàng hóa sản xuất trong nước về thuế nội địa?",
+    "options": [
+      "Nguyên tắc tối huệ quốc.",
+      "Nguyên tắc minh bạch hóa.",
+      "Nguyên tắc cạnh tranh công bằng.",
+      "Nguyên tắc đối xử quốc gia."
+    ],
+    "answer": 3,
+    "exp": "Nguyên tắc đối xử quốc gia (NT): hàng nhập khẩu được đối xử không kém ưu đãi hơn hàng sản xuất trong nước về thuế, phí nội địa. Tối huệ quốc là đối xử bình đẳng giữa các nước thành viên với nhau."
+  },
+  {
+    "qNum": 3,
+    "q": "Công ty X chuyên sản xuất hàng may mặc. Sau khi Hiệp định EVFTA có hiệu lực, công ty xuất khẩu sản phẩm sang thị trường EU với thuế suất 0% và mở rộng được thị trường tiêu thụ. Điều này thể hiện cơ hội nào sau đây của hội nhập kinh tế quốc tế đối với doanh nghiệp?",
+    "options": [
+      "Tiếp cận thị trường mới với thuế suất ưu đãi.",
+      "Được Nhà nước bao cấp toàn bộ chi phí sản xuất.",
+      "Không cần nâng cao chất lượng sản phẩm.",
+      "Được miễn mọi nghĩa vụ nộp thuế trong nước."
+    ],
+    "answer": 0,
+    "exp": "Hội nhập tạo cơ hội mở rộng thị trường, hưởng thuế quan ưu đãi theo các FTA. Hội nhập không có nghĩa là được bao cấp, không cần nâng cao chất lượng hay miễn nghĩa vụ thuế trong nước."
+  },
+  {
+    "qNum": 4,
+    "q": "Nội dung nào sau đây thể hiện đặc điểm của bảo hiểm xã hội tự nguyện?",
+    "options": [
+      "Người lao động và người sử dụng lao động phải tham gia.",
+      "Người tham gia được lựa chọn mức đóng phù hợp.",
+      "Người tham gia phải đóng theo mức Nhà nước quy định sẵn.",
+      "Chỉ áp dụng đối với người lao động trong khu vực nhà nước."
+    ],
+    "answer": 1,
+    "exp": "Bảo hiểm xã hội tự nguyện: người tham gia tự nguyện và được lựa chọn mức đóng, phương thức đóng phù hợp với thu nhập. Việc bắt buộc tham gia là đặc điểm của bảo hiểm xã hội bắt buộc."
+  },
+  {
+    "qNum": 5,
+    "q": "Anh T làm việc tại một doanh nghiệp và bị mất việc do doanh nghiệp thu hẹp sản xuất. Anh T được hưởng khoản hỗ trợ nào sau đây trong thời gian tìm việc làm mới?",
+    "options": [
+      "Trợ cấp thất nghiệp.",
+      "Trợ cấp thai sản.",
+      "Lương hưu.",
+      "Trợ cấp tai nạn lao động."
+    ],
+    "answer": 0,
+    "exp": "Người lao động mất việc làm đủ điều kiện được hưởng trợ cấp thất nghiệp (bảo hiểm thất nghiệp). Thai sản, lương hưu, tai nạn lao động là các chế độ khác, không phù hợp với tình huống mất việc."
+  },
+  {
+    "qNum": 6,
+    "q": "Nhà nước xây dựng nhà ở xã hội cho người có thu nhập thấp là thể hiện chính sách an sinh xã hội nào sau đây?",
+    "options": [
+      "Chính sách trợ giúp xã hội thường xuyên.",
+      "Chính sách trợ giúp xã hội đột xuất.",
+      "Chính sách bảo đảm các dịch vụ xã hội cơ bản.",
+      "Chính sách hỗ trợ việc làm và tăng thu nhập cho người lao động."
+    ],
+    "answer": 2,
+    "exp": "Nhà ở xã hội thuộc nhóm chính sách bảo đảm các dịch vụ xã hội cơ bản (giáo dục, y tế, nhà ở, nước sạch, thông tin)."
+  },
+  {
+    "qNum": 7,
+    "q": "Bước đầu tiên trong quy trình lập kế hoạch kinh doanh là",
+    "options": [
+      "Xác định mục tiêu kinh doanh.",
+      "Đánh giá rủi ro trong kinh doanh.",
+      "Xác định chiến lược kinh doanh.",
+      "Xác định ý tưởng kinh doanh."
+    ],
+    "answer": 3,
+    "exp": "Quy trình 5 bước lập kế hoạch kinh doanh: Bước 1: Xác định định hướng, ý tưởng kinh doanh -> Bước 2: Xác định mục tiêu -> Bước 3: Phân tích điều kiện thực hiện -> Bước 4: Xác định chiến lược và kế hoạch tổ chức thực hiện -> Bước 5: Đánh giá rủi ro và biện pháp xử lí."
+  },
+  {
+    "qNum": 8,
+    "q": "Ý tưởng kinh doanh cần đáp ứng điều kiện nào sau đây?",
+    "options": [
+      "Chỉ cần mới lạ, không cần quan tâm đến lợi nhuận.",
+      "Chỉ cần có vốn lớn là đủ để thực hiện.",
+      "Tính sáng tạo, tính khả thi và mang lại lợi nhuận.",
+      "Chỉ cần bắt chước mô hình kinh doanh đã thành công của người khác."
+    ],
+    "answer": 2,
+    "exp": "Một ý tưởng kinh doanh tốt cần có tính sáng tạo, tính khả thi và mang lại lợi nhuận. Chỉ mới lạ mà không có lợi nhuận, hoặc chỉ có vốn, hoặc bắt chước đơn thuần đều chưa đủ."
+  },
+  {
+    "qNum": 9,
+    "q": "Chị E dự định mở cửa hàng hoa. Chị xác định số vốn đầu tư ban đầu là 360 triệu đồng và tổng chi phí hằng tháng là 25 triệu đồng. Chị dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Hỏi chị E cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+    "options": [
+      "60 triệu đồng.",
+      "85 triệu đồng.",
+      "25 triệu đồng.",
+      "110 triệu đồng."
+    ],
+    "answer": 1,
+    "exp": "Mỗi tháng cần thu hồi vốn: 360 : 6 = 60 triệu đồng. Doanh thu cần đạt = 60 + 25 (chi phí hằng tháng) = 85 triệu đồng."
+  },
+  {
+    "qNum": 10,
+    "q": "Anh F mở một quán ăn với số vốn đầu tư ban đầu là 240 triệu đồng. Mỗi tháng, quán đạt doanh thu trung bình 70 triệu đồng và tổng chi phí hằng tháng là 30 triệu đồng. Hỏi anh F cần bao nhiêu tháng để hoàn vốn đầu tư ban đầu?",
+    "options": [
+      "6 tháng.",
+      "4 tháng.",
+      "8 tháng.",
+      "12 tháng."
+    ],
+    "answer": 0,
+    "exp": "Lợi nhuận mỗi tháng = 70 − 30 = 40 triệu đồng. Thời gian hoàn vốn = 240 : 40 = 6 tháng."
+  },
+  {
+    "qNum": 11,
+    "q": "Việc xác định khách hàng mục tiêu và phân tích đối thủ cạnh tranh thuộc bước nào sau đây trong lập kế hoạch kinh doanh?",
+    "options": [
+      "Xác định ý tưởng kinh doanh.",
+      "Xác định mục tiêu kinh doanh.",
+      "Phân tích điều kiện thực hiện ý tưởng kinh doanh.",
+      "Đánh giá rủi ro tiềm ẩn và đề xuất giải pháp xử lí."
+    ],
+    "answer": 2,
+    "exp": "Phân tích khách hàng, đối thủ cạnh tranh, nguồn lực, yếu tố pháp lí... thuộc bước Phân tích điều kiện thực hiện ý tưởng kinh doanh."
+  },
+  {
+    "qNum": 12,
+    "q": "Nội dung nào sau đây thuộc kế hoạch tổ chức thực hiện chiến lược kinh doanh?",
+    "options": [
+      "Kế hoạch sản xuất, kế hoạch bán hàng và kế hoạch tài chính.",
+      "Xác định mặt hàng kinh doanh, khách hàng mục tiêu và nhu cầu thị trường.",
+      "Xác định mục tiêu ngắn hạn và mục tiêu dài hạn.",
+      "Đánh giá các rủi ro tiềm ẩn trong kinh doanh."
+    ],
+    "answer": 0,
+    "exp": "Kế hoạch tổ chức thực hiện chiến lược cụ thể hoá chiến lược thành các kế hoạch hoạt động như sản xuất, bán hàng, tài chính, nhân sự... Các nội dung còn lại thuộc các bước khác (ý tưởng, mục tiêu, đánh giá rủi ro)."
+  },
+  {
+    "qNum": 13,
+    "q": "Việc làm nào sau đây thể hiện trách nhiệm pháp lí của doanh nghiệp?",
+    "options": [
+      "Tài trợ xây dựng trường học cho trẻ em vùng cao.",
+      "Sản xuất sản phẩm có chất lượng tốt, giá cả hợp lí.",
+      "Tổ chức khám sức khỏe miễn phí cho người dân quanh khu vực nhà máy.",
+      "Nộp thuế đầy đủ và đúng hạn theo quy định của pháp luật."
+    ],
+    "answer": 3,
+    "exp": "Trách nhiệm pháp lí là tuân thủ các quy định của pháp luật, trong đó có nộp thuế đầy đủ, đúng hạn. Tài trợ, khám sức khoẻ miễn phí là trách nhiệm nhân văn; sản xuất sản phẩm tốt, giá hợp lí là trách nhiệm kinh tế."
+  },
+  {
+    "qNum": 14,
+    "q": "Doanh nghiệp sản xuất sản phẩm đảm bảo chất lượng, an toàn cho người tiêu dùng thể hiện trách nhiệm xã hội nào sau đây?",
+    "options": [
+      "Trách nhiệm kinh tế.",
+      "Trách nhiệm pháp lí.",
+      "Trách nhiệm đạo đức.",
+      "Trách nhiệm nhân văn."
+    ],
+    "answer": 0,
+    "exp": "Theo đáp án của đề: sản xuất kinh doanh hiệu quả, cung ứng sản phẩm chất lượng, an toàn cho người tiêu dùng là thể hiện trách nhiệm kinh tế của doanh nghiệp."
+  },
+  {
+    "qNum": 15,
+    "q": "Doanh nghiệp Y phát hiện một lô sản phẩm bị lỗi nhỏ, chưa gây hại cho khách hàng. Doanh nghiệp tự nguyện thu hồi toàn bộ lô sản phẩm để đảm bảo an toàn cho người tiêu dùng, mặc dù pháp luật chưa yêu cầu. Việc làm này thể hiện trách nhiệm xã hội nào sau đây của doanh nghiệp?",
+    "options": [
+      "Trách nhiệm kinh tế.",
+      "Trách nhiệm pháp lí.",
+      "Trách nhiệm đạo đức.",
+      "Trách nhiệm nhân văn."
+    ],
+    "answer": 2,
+    "exp": "Tự nguyện thu hồi sản phẩm dù pháp luật chưa yêu cầu, vì an toàn của người tiêu dùng là thể hiện trách nhiệm đạo đức (không phải pháp lí vì chưa bị bắt buộc)."
+  },
+  {
+    "qNum": 16,
+    "q": "Công ty Z quảng cáo sản phẩm đạt chuẩn an toàn nhưng thực tế sản phẩm chứa chất cấm gây hại cho sức khỏe người tiêu dùng. Đồng thời, công ty kê khai sai doanh thu để trốn thuế. Công ty Z đã vi phạm trách nhiệm xã hội nào sau đây?",
+    "options": [
+      "Chỉ vi phạm trách nhiệm nhân văn.",
+      "Chỉ vi phạm trách nhiệm kinh tế, không vi phạm trách nhiệm khác.",
+      "Không vi phạm trách nhiệm xã hội nào.",
+      "Trách nhiệm pháp lí và trách nhiệm đạo đức."
+    ],
+    "answer": 3,
+    "exp": "Quảng cáo gian dối, sản phẩm chứa chất cấm gây hại là vi phạm đạo đức và pháp luật; kê khai sai doanh thu để trốn thuế là vi phạm pháp luật. Vậy công ty vi phạm cả trách nhiệm pháp lí và trách nhiệm đạo đức."
+  },
+  {
+    "qNum": 17,
+    "q": "Việc doanh nghiệp thực hiện tốt trách nhiệm xã hội mang lại lợi ích nào sau đây cho doanh nghiệp?",
+    "options": [
+      "Được Nhà nước miễn toàn bộ nghĩa vụ nộp thuế trong mọi trường hợp.",
+      "Không cần tuân thủ các quy định của pháp luật.",
+      "Nâng cao uy tín, thương hiệu và niềm tin của khách hàng.",
+      "Được phép sản xuất sản phẩm kém chất lượng."
+    ],
+    "answer": 2,
+    "exp": "Thực hiện tốt trách nhiệm xã hội giúp doanh nghiệp nâng cao uy tín, thương hiệu, niềm tin của khách hàng và lợi thế cạnh tranh. Doanh nghiệp vẫn phải tuân thủ pháp luật và nộp thuế."
+  },
+  {
+    "qNum": 18,
+    "q": "Doanh nghiệp A tài trợ toàn bộ chi phí xây dựng một trường mầm non cho trẻ em vùng cao và thường xuyên tổ chức các đợt khám, chữa bệnh miễn phí cho người dân địa phương. Việc làm này thể hiện trách nhiệm xã hội nào sau đây của doanh nghiệp?",
+    "options": [
+      "Trách nhiệm kinh tế.",
+      "Trách nhiệm pháp lí.",
+      "Trách nhiệm đạo đức.",
+      "Trách nhiệm nhân văn."
+    ],
+    "answer": 3,
+    "exp": "Tài trợ xây trường, khám chữa bệnh miễn phí là hoạt động tự nguyện vì cộng đồng, thể hiện trách nhiệm nhân văn."
+  },
+  {
+    "qNum": 19,
+    "q": "Nội dung nào sau đây thể hiện việc xác định mục tiêu tài chính trong quản lí thu, chi gia đình?",
+    "options": [
+      "Ghi lại các khoản tiền đã chi trong tháng.",
+      "Để dành 12 triệu đồng trong một năm để mua máy tính.",
+      "Phân loại các khoản chi thành thiết yếu và không thiết yếu.",
+      "Đối chiếu số tiền đã chi với kế hoạch cuối tháng."
+    ],
+    "answer": 1,
+    "exp": "Mục tiêu tài chính cần cụ thể, đo lường được và có thời hạn, ví dụ để dành 12 triệu đồng trong một năm để mua máy tính. Ghi chép chi, phân loại chi và đối chiếu kế hoạch thuộc các bước khác của quy trình."
+  },
+  {
+    "qNum": 20,
+    "q": "Bước đầu tiên trong quy trình quản lí thu, chi trong gia đình là",
+    "options": [
+      "Xác định các nguồn thu nhập của gia đình.",
+      "Thống nhất các khoản chi thiết yếu và chi không thiết yếu của gia đình.",
+      "Thảo luận để xác định mục tiêu tài chính và thời gian thực hiện.",
+      "Thực hiện, ghi chép và điều chỉnh kế hoạch chi tiêu."
+    ],
+    "answer": 2,
+    "exp": "Quy trình: Bước 1: Thảo luận xác định mục tiêu tài chính và thời gian thực hiện -> Bước 2: Xác định các nguồn thu nhập -> Bước 3: Thống nhất các khoản chi thiết yếu, không thiết yếu -> Bước 4: Xác định tỉ lệ phân chia thu nhập -> Bước 5: Thực hiện, ghi chép và điều chỉnh."
+  },
+  {
+    "qNum": 21,
+    "q": "Gia đình chị G có tổng thu nhập cố định hằng tháng là 60 triệu đồng và chi phí tối thiểu tiền học cho con là 10 triệu đồng. Gia đình chị G đặt mục tiêu tiết kiệm 180 triệu đồng trong 12 tháng để sửa nhà. Để đạt mục tiêu tài chính trên mà vẫn đảm bảo nguyên tắc chi tiêu, gia đình chị G cần phân chia thứ tự các khoản chi thiết yếu, chi không thiết yếu và tiết kiệm mỗi tháng theo tỉ lệ nào sau đây?",
+    "options": [
+      "50:30:20.",
+      "25:50:25.",
+      "50:20:30.",
+      "50:25:25."
+    ],
+    "answer": 3,
+    "exp": "Mỗi tháng cần tiết kiệm 180 : 12 = 15 triệu đồng, tức 15 : 60 = 25% thu nhập. Chi thiết yếu lấy 50% (30 triệu đồng, đủ trang trải cả 10 triệu tiền học). Chi không thiết yếu = 100% − 50% − 25% = 25%. Tỉ lệ 50:25:25."
+  },
+  {
+    "qNum": 22,
+    "q": "Gia đình anh H có tổng thu nhập cố định hằng tháng là 36 triệu đồng. Gia đình áp dụng quy tắc phân chia 50:20:30 cho các khoản chi thiết yếu, chi không thiết yếu và tiết kiệm. Hỏi sau 10 tháng, gia đình anh H tiết kiệm được bao nhiêu tiền?",
+    "options": [
+      "108 triệu đồng.",
+      "180 triệu đồng.",
+      "72 triệu đồng.",
+      "90 triệu đồng."
+    ],
+    "answer": 0,
+    "exp": "Tiết kiệm mỗi tháng = 30% × 36 = 10,8 triệu đồng. Sau 10 tháng: 10,8 × 10 = 108 triệu đồng."
+  },
+  {
+    "qNum": 23,
+    "q": "Thói quen nào sau đây thể hiện việc chi tiêu tích cực của gia đình?",
+    "options": [
+      "Mua sắm theo cảm xúc, không có kế hoạch trước.",
+      "Ghi chép đầy đủ các khoản thu, chi hằng ngày.",
+      "Vay nợ để mua sắm các mặt hàng xa xỉ.",
+      "Chi tiêu vượt quá thu nhập hằng tháng của gia đình."
+    ],
+    "answer": 1,
+    "exp": "Ghi chép đầy đủ thu, chi giúp kiểm soát chi tiêu và điều chỉnh kế hoạch: đây là thói quen chi tiêu tích cực. Mua sắm theo cảm xúc, vay nợ mua đồ xa xỉ, chi vượt thu nhập đều là thói quen không tích cực."
+  },
+  {
+    "qNum": 24,
+    "q": "Gia đình chị K có tổng thu nhập 30 triệu đồng/tháng. Gia đình chi 18 triệu cho các khoản thiết yếu, 9 triệu cho chi tiêu cá nhân và tiết kiệm 3 triệu đồng mỗi tháng. Nhận xét nào sau đây là đúng về cách phân chia chi tiêu của gia đình chị K?",
+    "options": [
+      "Tỉ lệ chi tiêu hợp lí vì gia đình đã dành 10% thu nhập mỗi tháng để tiết kiệm.",
+      "Tỉ lệ chi tiêu chưa hợp lí vì chi tiêu cá nhân quá cao và tiết kiệm quá thấp.",
+      "Tỉ lệ chi tiêu hợp lí vì chi thiết yếu đã chiếm tỉ lệ cao nhất trong tổng thu nhập.",
+      "Tỉ lệ chi tiêu hợp lí vì chi tiêu cá nhân chiếm tỉ lệ cao nhất."
+    ],
+    "answer": 1,
+    "exp": "Tỉ lệ thực tế là 60:30:10 (thiết yếu 18/30 = 60%, cá nhân 9/30 = 30%, tiết kiệm 3/30 = 10%). So với chuẩn 50:20:30, tiết kiệm chỉ 10% là quá thấp và chi cá nhân 30% là quá cao nên chưa hợp lí."
+  },
+  {
+    "qNum": 25,
+    "type": "true_false",
+    "passage": "Anh K làm việc tại Công ty Y theo hợp đồng lao động không xác định thời hạn và tham gia bảo hiểm xã hội bắt buộc. Vợ anh là chị P làm nghề tự do, đã tham gia bảo hiểm xã hội tự nguyện được 5 năm và có thẻ bảo hiểm y tế.",
+    "q": "Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:",
+    "items": [
+      {
+        "label": "a",
+        "text": "Anh K thuộc đối tượng phải tham gia bảo hiểm xã hội bắt buộc.",
+        "correct": true,
+        "exp": "Đúng. Người lao động làm việc theo hợp đồng lao động không xác định thời hạn thuộc đối tượng bắt buộc tham gia bảo hiểm xã hội."
+      },
+      {
+        "label": "b",
+        "text": "Chị P tham gia bảo hiểm xã hội tự nguyện được lựa chọn mức đóng phù hợp với thu nhập.",
+        "correct": true,
+        "exp": "Đúng. Bảo hiểm xã hội tự nguyện cho phép người tham gia lựa chọn mức đóng, phương thức đóng phù hợp với thu nhập."
+      },
+      {
+        "label": "c",
+        "text": "Chị P mua thêm gói bảo hiểm sức khỏe của doanh nghiệp bảo hiểm Z thì gói này thuộc chính sách bảo hiểm y tế do Nhà nước tổ chức.",
+        "correct": false,
+        "exp": "Sai. Gói bảo hiểm sức khoẻ do doanh nghiệp bảo hiểm Z cung cấp là bảo hiểm thương mại, không phải bảo hiểm y tế do Nhà nước tổ chức."
+      },
+      {
+        "label": "d",
+        "text": "Anh K đóng bảo hiểm xã hội bắt buộc được 5 năm thì đủ điều kiện hưởng lương hưu ngay.",
+        "correct": false,
+        "exp": "Sai. Hưởng lương hưu còn phải đủ điều kiện về tuổi nghỉ hưu và thời gian đóng bảo hiểm xã hội theo quy định; đóng 5 năm chưa thể hưởng lương hưu ngay."
+      }
+    ]
+  },
+  {
+    "qNum": 26,
+    "type": "true_false",
+    "passage": "Chị M dự định mở cửa hàng bán quần áo trẻ em. Chị khảo sát nhu cầu của phụ huynh quanh khu vực, xác định khách hàng mục tiêu là trẻ em từ 2 đến 10 tuổi, lựa chọn mặt bằng gần trường mầm non, xây dựng kế hoạch bán hàng và dự kiến hoàn vốn sau 12 tháng. Chị cũng tính đến rủi ro hàng tồn kho và dự phòng một khoản vốn để xử lí. Chị đầu tư 240 triệu đồng và tổng chi phí hằng tháng là 20 triệu đồng.",
+    "q": "Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:",
+    "items": [
+      {
+        "label": "a",
+        "text": "Chị M đã xác định ý tưởng kinh doanh là mở cửa hàng bán quần áo trẻ em.",
+        "correct": true,
+        "exp": "Đúng. Mở cửa hàng bán quần áo trẻ em là ý tưởng kinh doanh của chị M (Bước 1)."
+      },
+      {
+        "label": "b",
+        "text": "Việc khảo sát nhu cầu và lựa chọn mặt bằng thuộc bước xác định chiến lược kinh doanh.",
+        "correct": false,
+        "exp": "Sai. Khảo sát nhu cầu, lựa chọn mặt bằng là phân tích các điều kiện thực hiện ý tưởng kinh doanh (Bước 3), không phải bước xác định chiến lược."
+      },
+      {
+        "label": "c",
+        "text": "Việc tính đến rủi ro hàng tồn kho và dự phòng vốn thuộc bước đánh giá rủi ro trong kinh doanh.",
+        "correct": true,
+        "exp": "Đúng. Dự đoán rủi ro hàng tồn kho và dự phòng vốn để xử lí thuộc bước đánh giá rủi ro tiềm ẩn và biện pháp xử lí (Bước 5)."
+      },
+      {
+        "label": "d",
+        "text": "Để hoàn vốn đầu tư ban đầu sau 12 tháng, chị M cần đạt doanh thu trung bình mỗi tháng là 20 triệu đồng.",
+        "correct": false,
+        "exp": "Sai. Mỗi tháng cần thu hồi vốn 240 : 12 = 20 triệu đồng; doanh thu = 20 + 20 (chi phí) = 40 triệu đồng/tháng, không phải 20 triệu đồng."
+      }
+    ]
+  },
+  {
+    "qNum": 27,
+    "type": "true_false",
+    "passage": "Công ty N chuyên sản xuất nước giải khát. Công ty luôn đảm bảo chất lượng sản phẩm, nộp thuế đầy đủ và đúng hạn, đồng thời tự nguyện tài trợ xây dựng 02 nhà văn hóa cho địa phương và tổ chức khám sức khỏe miễn phí cho người dân quanh khu vực nhà máy.",
+    "q": "Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:",
+    "items": [
+      {
+        "label": "a",
+        "text": "Việc đảm bảo chất lượng sản phẩm thể hiện trách nhiệm kinh tế của doanh nghiệp.",
+        "correct": true,
+        "exp": "Đúng. Đảm bảo chất lượng sản phẩm gắn với hoạt động sản xuất, kinh doanh hiệu quả, thể hiện trách nhiệm kinh tế."
+      },
+      {
+        "label": "b",
+        "text": "Việc nộp thuế đầy đủ và đúng hạn thể hiện trách nhiệm đạo đức của doanh nghiệp.",
+        "correct": false,
+        "exp": "Sai. Nộp thuế đầy đủ, đúng hạn là tuân thủ pháp luật, thể hiện trách nhiệm pháp lí."
+      },
+      {
+        "label": "c",
+        "text": "Việc tài trợ xây nhà văn hóa và khám sức khỏe miễn phí thể hiện trách nhiệm nhân văn của doanh nghiệp.",
+        "correct": true,
+        "exp": "Đúng. Đây là hoạt động tự nguyện vì cộng đồng, thể hiện trách nhiệm nhân văn."
+      },
+      {
+        "label": "d",
+        "text": "Công ty N chỉ cần thực hiện tốt trách nhiệm kinh tế là đủ, không cần quan tâm đến các trách nhiệm xã hội khác.",
+        "correct": false,
+        "exp": "Sai. Doanh nghiệp cần thực hiện đồng thời cả 4 hình thức trách nhiệm: kinh tế, pháp lí, đạo đức và nhân văn."
+      }
+    ]
+  },
+  {
+    "qNum": 28,
+    "type": "true_false",
+    "passage": "Gia đình anh Q có tổng thu nhập 30 triệu đồng/tháng. Anh Q lập kế hoạch chi tiêu theo tỉ lệ: chi thiết yếu 15 triệu đồng (50%), chi không thiết yếu 6 triệu đồng (20%), tiết kiệm 9 triệu đồng (30%). Gia đình đặt mục tiêu tiết kiệm 108 triệu đồng trong 12 tháng để mua xe máy.",
+    "q": "Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:",
+    "items": [
+      {
+        "label": "a",
+        "text": "Tỉ lệ phân chia của gia đình anh Q đúng theo quy tắc 50/30/20.",
+        "correct": true,
+        "exp": "Đúng. 50% chi thiết yếu, 30% tiết kiệm và các mục tiêu tài chính, 20% chi tiêu cá nhân, đúng quy tắc 50/30/20."
+      },
+      {
+        "label": "b",
+        "text": "Mỗi tháng gia đình anh Q tiết kiệm được 6 triệu đồng.",
+        "correct": false,
+        "exp": "Sai. Tiết kiệm mỗi tháng = 30% × 30 = 9 triệu đồng (6 triệu đồng là khoản chi không thiết yếu)."
+      },
+      {
+        "label": "c",
+        "text": "Sau 12 tháng, gia đình tiết kiệm được 108 triệu đồng, đủ để đạt mục tiêu mua xe máy.",
+        "correct": true,
+        "exp": "Đúng. 9 triệu × 12 tháng = 108 triệu đồng, đúng bằng mục tiêu."
+      },
+      {
+        "label": "d",
+        "text": "Nếu gia đình muốn tiết kiệm thêm, cách tốt nhất là cắt giảm chi thiết yếu xuống còn 10 triệu đồng/tháng.",
+        "correct": false,
+        "exp": "Sai. Không nên cắt giảm chi thiết yếu vì ảnh hưởng đến cuộc sống, sức khoẻ; nên cân nhắc cắt giảm chi không thiết yếu."
+      }
+    ]
+  }
+];
+
+    const EXAM_BANK_KTPL = [
   {
     "q": "Người lao động tham gia loại hình bảo hiểm nào dưới đây để khi hết tuổi lao động được hưởng lương hưu hằng tháng?",
     "options": [
@@ -4073,6 +4499,11 @@ const EXAM_BANK_BAI7 = [
         optKtpl.innerText = '⭐ Đề Ôn tập Giữa HK1 - Môn KTPL';
         if (currentActiveLessonId === 'ktpl') optKtpl.selected = true;
         selectEl.appendChild(optKtpl);
+      const optHk1 = document.createElement('option');
+      optHk1.value = 'hk1';
+      optHk1.innerText = '🎓 Đề Ôn tập Học kì I (Bài 1 - Bài 7)';
+      if (currentActiveLessonId === 'hk1') optHk1.selected = true;
+      selectEl.appendChild(optHk1);
 
         const optKttx1 = document.createElement('option');
         optKttx1.value = 'kttx1';
@@ -4100,6 +4531,10 @@ const EXAM_BANK_BAI7 = [
     function getLessonOfSubmission(sub) {
       const code = (sub.subCode || '').toUpperCase();
       const lesson = (sub.lesson || '').toUpperCase();
+
+      if (code.includes('-HK1-') || lesson.includes('ÔN TẬP HỌC KÌ I')) {
+        return 'hk1';
+      }
 
       if (code.includes('KTPL') || lesson.includes('KTPL') || lesson.includes('GIỮA KỲ') || lesson.includes('GIUA KY')) {
         return 'ktpl';
@@ -4188,7 +4623,7 @@ const EXAM_BANK_BAI7 = [
         if (subLessons) subLessons.classList.add('hidden');
         currentMainViewTab = 'gradebook';
         // Mặc định chọn đề kiểm tra
-        if (currentActiveLessonId !== 'ktpl' && currentActiveLessonId !== 'kttx1' && currentActiveLessonId !== 'kttx2') {
+        if (currentActiveLessonId !== 'ktpl' && currentActiveLessonId !== 'hk1' && currentActiveLessonId !== 'kttx1' && currentActiveLessonId !== 'kttx2') {
           currentActiveLessonId = 'ktpl';
         }
       } else if (tab === 'lessons') {
@@ -4199,7 +4634,7 @@ const EXAM_BANK_BAI7 = [
         if (subLessons) subLessons.classList.remove('hidden');
         currentMainViewTab = 'gradebook';
         // Mặc định chọn bài 1 nếu đang ở đề thi
-        if (typeof currentActiveLessonId === 'string' && (currentActiveLessonId.startsWith('kttx') || currentActiveLessonId === 'ktpl')) {
+        if (typeof currentActiveLessonId === 'string' && (currentActiveLessonId.startsWith('kttx') || currentActiveLessonId === 'ktpl' || currentActiveLessonId === 'hk1')) {
           currentActiveLessonId = 1;
         }
       } else if (tab === 'matrix') {
@@ -4215,7 +4650,7 @@ const EXAM_BANK_BAI7 = [
     }
 
     function switchLesson(lessonId) {
-      currentActiveLessonId = (lessonId === 'kttx2' || lessonId === 'kttx1' || lessonId === 'ktpl' || lessonId === 'ALL') ? lessonId : (parseInt(lessonId, 10) || lessonId);
+      currentActiveLessonId = (lessonId === 'kttx2' || lessonId === 'kttx1' || lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'ALL') ? lessonId : (parseInt(lessonId, 10) || lessonId);
       
       // Khi chọn một bài/đề thi cụ thể, tự động chuyển sang chế độ Sổ Điểm Chi Tiết (vnEdu)
       // Khi chọn 'ALL' (Tổng hợp), chuyển sang Bảng Ma Trận
@@ -4255,7 +4690,7 @@ const EXAM_BANK_BAI7 = [
 
       
       // Đồng bộ trạng thái giao diện nút chọn đề / bài
-      const isExamLesson = (lessonId === 'ktpl' || lessonId === 'kttx1' || lessonId === 'kttx2');
+      const isExamLesson = (lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'kttx1' || lessonId === 'kttx2');
       if (isExamLesson && currentCategoryTab === 'lessons') {
         currentCategoryTab = 'exams';
       } else if (!isExamLesson && lessonId !== 'ALL' && currentCategoryTab === 'exams') {
@@ -4264,6 +4699,7 @@ const EXAM_BANK_BAI7 = [
 
       const btnKtpl = document.getElementById('btn-quick-ktpl');
       const btnKttx1 = document.getElementById('btn-quick-kttx1');
+      const btnHk1 = document.getElementById('btn-quick-hk1');
       const btnKttx2 = document.getElementById('btn-quick-kttx2');
       const btnB1 = document.getElementById('btn-quick-b1');
       const btnB2 = document.getElementById('btn-quick-b2');
@@ -4281,6 +4717,7 @@ const EXAM_BANK_BAI7 = [
 
       if (btnKtpl) btnKtpl.className = (currentActiveLessonId === 'ktpl') ? activeBtnExam : inactiveBtnExam;
       if (btnKttx1) btnKttx1.className = (currentActiveLessonId === 'kttx1') ? activeBtnExam : inactiveBtnExam;
+      if (btnHk1) btnHk1.className = (currentActiveLessonId === 'hk1') ? activeBtnExam : inactiveBtnExam;
       if (btnKttx2) btnKttx2.className = (currentActiveLessonId === 'kttx2') ? activeBtnExam : inactiveBtnExam;
 
       if (btnB1) btnB1.className = (currentActiveLessonId === 1) ? activeBtnLesson : inactiveBtnLesson;
@@ -4347,6 +4784,8 @@ const EXAM_BANK_BAI7 = [
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/kttx2.html`;
         } else if (currentActiveLessonId === 'kttx1') {
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/kttx1.html`;
+        } else if (currentActiveLessonId === 'hk1') {
+          displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/hk1.html`;
         } else if (currentActiveLessonId === 'ktpl') {
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/ktpl.html`;
         } else {
@@ -4368,7 +4807,7 @@ const EXAM_BANK_BAI7 = [
 
     function onMasterLessonChange(val) {
       if (val === 'ALL') switchLesson('ALL');
-      else if (val === 'kttx2' || val === 'kttx1' || val === 'ktpl') switchLesson(val);
+      else if (val === 'kttx2' || val === 'kttx1' || val === 'ktpl' || val === 'hk1') switchLesson(val);
       else switchLesson(parseInt(val, 10));
     }
 
@@ -4704,8 +5143,8 @@ const EXAM_BANK_BAI7 = [
       allRawSubmissions = list;
 
       // Cập nhật số bài nộp cho 2 Tab chính
-      const totalExamsSubmissions = allRawSubmissions.filter(s => s.lessonId === 'ktpl' || s.lessonId === 'kttx1' || s.lessonId === 'kttx2').length;
-      const totalLessonsSubmissions = allRawSubmissions.filter(s => typeof s.lessonId === 'number' || (!isNaN(parseInt(s.lessonId, 10)) && s.lessonId !== 'ktpl' && s.lessonId !== 'kttx1' && s.lessonId !== 'kttx2')).length;
+      const totalExamsSubmissions = allRawSubmissions.filter(s => s.lessonId === 'ktpl' || s.lessonId === 'hk1' || s.lessonId === 'kttx1' || s.lessonId === 'kttx2').length;
+      const totalLessonsSubmissions = allRawSubmissions.filter(s => typeof s.lessonId === 'number' || (!isNaN(parseInt(s.lessonId, 10)) && s.lessonId !== 'ktpl' && s.lessonId !== 'hk1' && s.lessonId !== 'kttx1' && s.lessonId !== 'kttx2')).length;
       
       const badgeTabExams = document.getElementById('badge-tab-exams-count');
       const badgeTabLessons = document.getElementById('badge-tab-lessons-count');
@@ -4723,6 +5162,7 @@ const EXAM_BANK_BAI7 = [
       const b7Count = allRawSubmissions.filter(s => s.lessonId === 7).length;
       const kttx2Count = allRawSubmissions.filter(s => s.lessonId === 'kttx2').length;
       const kttx1Count = allRawSubmissions.filter(s => s.lessonId === 'kttx1').length;
+      const hk1Count = allRawSubmissions.filter(s => s.lessonId === 'hk1').length;
       const badgeB1 = document.getElementById('badge-count-b1');
       const badgeB2 = document.getElementById('badge-count-b2');
       const badgeB3 = document.getElementById('badge-count-b3');
@@ -4732,6 +5172,7 @@ const EXAM_BANK_BAI7 = [
       const badgeB7 = document.getElementById('badge-count-b7');
       const badgeKttx2 = document.getElementById('badge-count-kttx2');
       const badgeKttx1 = document.getElementById('badge-count-kttx1');
+      const badgeHk1 = document.getElementById('badge-count-hk1');
       if (badgeB1) badgeB1.innerText = `${b1Count} bài`;
       if (badgeB2) badgeB2.innerText = `${b2Count} bài`;
       if (badgeB3) badgeB3.innerText = `${b3Count} bài`;
@@ -4741,6 +5182,7 @@ const EXAM_BANK_BAI7 = [
       if (badgeB7) badgeB7.innerText = `${b7Count} bài`;
       if (badgeKttx2) badgeKttx2.innerText = `${kttx2Count} bài`;
       if (badgeKttx1) badgeKttx1.innerText = `${kttx1Count} bài`;
+      if (badgeHk1) badgeHk1.innerText = `${hk1Count} bài`;
 
       const liveStatus = document.getElementById('live-status-text');
       if (liveStatus) {
@@ -4817,6 +5259,7 @@ const EXAM_BANK_BAI7 = [
           if (currentActiveLessonId === 'ktpl') return s.lessonId === 'ktpl';
           if (currentActiveLessonId === 'kttx2') return s.lessonId === 'kttx2';
           if (currentActiveLessonId === 'kttx1') return s.lessonId === 'kttx1';
+          if (currentActiveLessonId === 'hk1') return s.lessonId === 'hk1';
           return s.lessonId === parseInt(currentActiveLessonId, 10);
         });
       }
@@ -5279,8 +5722,8 @@ const EXAM_BANK_BAI7 = [
       if (!modal || !bodyEl) return;
       if (copyBtn) copyBtn.innerText = 'Sao chép câu sai & lời giải';
 
-      let bank = (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
-      let lessonTitle = (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
+      let bank = (lessonKey === 'hk1') ? EXAM_BANK_HK1 : (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
+      let lessonTitle = (lessonKey === 'hk1') ? 'Đề Ôn Tập Học Kì I (Bài 1 - Bài 7)' : (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
 
       if (nameEl) nameEl.innerText = studentName;
       if (metaEl) metaEl.innerText = 'Lớp: ' + className + ' • ' + lessonTitle + ' • ' + (wrongText || 'Chi tiết');
@@ -5454,7 +5897,7 @@ const EXAM_BANK_BAI7 = [
 
       if (countEl) countEl.innerText = totalStudentsWithWrongData + ' HS có câu sai';
 
-      const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1') ? currentActiveLessonId : 'kttx1';
+      const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1') ? currentActiveLessonId : 'kttx1';
 
       listEl.innerHTML = sortedQuestions.slice(0, 8).map(([code, cnt]) => {
         let badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
@@ -5852,7 +6295,7 @@ const EXAM_BANK_BAI7 = [
             ${(() => {
               if (!item.isDone) return '<td class="py-2.5 px-2 text-center text-slate-400 font-mono">-</td>';
               const parsed = parseCorrectInfo(item.correctCount);
-              const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1') ? currentActiveLessonId : (item.lessonId || 'kttx1');
+              const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1') ? currentActiveLessonId : (item.lessonId || 'kttx1');
               let btnHtml = '';
               if (parsed.wrongList && parsed.wrongList.length > 0) {
                 const safeWrongAttr = encodeURIComponent(parsed.wrongText);
@@ -5918,6 +6361,7 @@ const EXAM_BANK_BAI7 = [
         candidateSubmissions = allRawSubmissions.filter(s => {
           if (currentActiveLessonId === 'kttx2') return s.lessonId === 'kttx2';
           if (currentActiveLessonId === 'kttx1') return s.lessonId === 'kttx1';
+          if (currentActiveLessonId === 'hk1') return s.lessonId === 'hk1';
           return s.lessonId === parseInt(currentActiveLessonId, 10);
         });
       }
@@ -6154,7 +6598,9 @@ const EXAM_BANK_BAI7 = [
       const dateStr = `${now.getDate()}_${now.getMonth()+1}_${now.getFullYear()}`;
 
       let lessonTitle = 'TẤT CẢ BÀI HỌC';
-      if (currentActiveLessonId === 'ktpl') {
+      if (currentActiveLessonId === 'hk1') {
+        lessonTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
+      } else if (currentActiveLessonId === 'ktpl') {
         lessonTitle = 'ĐỀ ÔN TẬP GIỮA HỌC KỲ I - MÔN KTPL';
       } else if (currentActiveLessonId === 'kttx2') {
         lessonTitle = 'KIỂM TRA THƯỜNG XUYÊN 2 (KTTX 2)';
@@ -6222,7 +6668,10 @@ const EXAM_BANK_BAI7 = [
       let lessonFileLabel = 'TatCaBai';
       let lessonHeaderTitle = 'TẤT CẢ BÀI HỌC';
 
-      if (currentActiveLessonId === 'ktpl') {
+      if (currentActiveLessonId === 'hk1') {
+        lessonFileLabel = 'OnTap_HocKi1';
+        lessonHeaderTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
+      } else if (currentActiveLessonId === 'ktpl') {
         lessonFileLabel = 'OnTap_GiuaKy1_KTPL';
         lessonHeaderTitle = 'ĐỀ ÔN TẬP GIỮA HỌC KỲ I - MÔN KTPL';
       } else if (currentActiveLessonId === 'kttx2') {
@@ -6370,7 +6819,10 @@ const EXAM_BANK_BAI7 = [
       let lessonTitle = 'TẤT CẢ BÀI HỌC';
       let lessonUrl = `${baseUrl}index.html`;
 
-      if (currentActiveLessonId === 'ktpl') {
+      if (currentActiveLessonId === 'hk1') {
+        lessonTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
+        lessonUrl = `${baseUrl}hk1.html`;
+      } else if (currentActiveLessonId === 'ktpl') {
         lessonTitle = 'ĐỀ ÔN TẬP GIỮA HỌC KỲ I - MÔN KTPL';
         lessonUrl = `${baseUrl}ktpl.html`;
       } else if (currentActiveLessonId === 'kttx2') {
