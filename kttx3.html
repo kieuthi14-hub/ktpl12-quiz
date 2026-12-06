@@ -53,7 +53,7 @@
         <a href="giaovien.html" class="bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow transition flex items-center gap-1" title="Khu vực dành cho Giáo viên">
           <span>👩‍🏫</span> <span class="hidden sm:inline">Giáo viên</span>
         </a>
-        <div id="header-timer" class="text-xs font-mono font-semibold text-indigo-200 hidden bg-indigo-900/80 px-2.5 py-1 rounded-lg border border-indigo-500">⏱️ 00:00</div>
+        <div id="header-timer" class="text-xs font-mono font-semibold text-indigo-200 hidden bg-indigo-900/80 px-2.5 py-1 rounded-lg border border-indigo-500">⏳ 15:00</div>
       </div>
     </div>
   </header>
@@ -116,7 +116,8 @@
       <div class="mt-5 max-w-sm mx-auto p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-left flex items-start gap-2.5 shadow-sm">
         <span class="text-xl leading-none">🛡️</span>
         <div class="text-xs text-amber-900 leading-relaxed">
-          <strong class="font-black text-amber-950 uppercase tracking-tight block mb-0.5">Quy chế thi chống gian lận:</strong>
+          <strong class="font-black text-amber-950 uppercase tracking-tight block mb-0.5">Quy chế thi chống gian lận &amp; Thời gian:</strong>
+          Thời gian làm bài: <strong>15 phút</strong> (đồng hồ đếm ngược, hết giờ hệ thống sẽ tự động nộp bài).<br>
           Hệ thống tự động giám sát chuyển tab/thoát ứng dụng. Nếu rời màn hình quá <strong>3 lần</strong>, bài làm sẽ <strong>tự động bị khóa và thu bài ngay lập tức</strong>!
         </div>
       </div>
@@ -151,7 +152,7 @@
       <div class="mb-5">
         <div class="flex justify-between items-center text-xs font-semibold text-slate-500 mb-1.5">
           <span id="question-number">Câu hỏi 1/10</span>
-          <span id="quiz-timer" class="font-mono bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200 font-bold">⏱️ 00:00</span>
+          <span id="quiz-timer" class="font-mono bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200 font-bold">⏳ 15:00</span>
           <span class="bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200 text-[11px]">📝 Đang làm bài thi</span>
         </div>
         <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
@@ -275,6 +276,18 @@
       <h3 class="text-2xl font-black text-rose-700 uppercase">ĐÃ BỊ THU BÀI SỚM!</h3>
       <p class="text-xs font-bold text-slate-500 mt-1">Vi phạm chuyển tab/rời màn hình quá 3 lần</p>
       <button onclick="dismissAutoSubmitModal()" class="mt-5 w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+        Xem kết quả điểm số
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL HẾT THỜI GIAN LÀM BÀI -->
+  <div id="timeout-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[9999] flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-500 max-w-md w-full p-6 text-center">
+      <div class="text-4xl mb-2">⏰</div>
+      <h3 class="text-2xl font-black text-amber-700 uppercase">HẾT THỜI GIAN LÀM BÀI!</h3>
+      <p class="text-xs font-bold text-slate-600 mt-1">Đã hết 15 phút làm bài. Hệ thống đã tự động thu bài và chấm điểm phần em đã hoàn thành.</p>
+      <button onclick="dismissTimeoutModal()" class="mt-5 w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
         Xem kết quả điểm số
       </button>
     </div>
@@ -1147,6 +1160,8 @@ function updateMaDeBox() {
     let studentInfo = { name: '', class: '' };
     let timerInterval = null;
     let secondsElapsed = 0;
+    const EXAM_DURATION_SECONDS = 15 * 60; // 15 phút = 900 giây
+    let examEndTime = 0;
     let userAnswersLog = [];
 
     let tabSwitchCount = 0;
@@ -1162,16 +1177,41 @@ function updateMaDeBox() {
       return `${m}:${s}`;
     }
 
+    function updateTimerDisplay(remaining) {
+      const timeStr = formatTime(remaining);
+      const qTimer = document.getElementById('quiz-timer');
+      const hTimer = document.getElementById('header-timer');
+      const isLow = remaining <= 120;
+      if (qTimer) {
+        qTimer.innerText = `⏳ ${timeStr}`;
+        qTimer.className = isLow
+          ? 'font-mono bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full border border-rose-400 font-black animate-pulse'
+          : 'font-mono bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200 font-bold';
+      }
+      if (hTimer) {
+        hTimer.innerText = `⏳ ${timeStr}`;
+        hTimer.className = isLow
+          ? 'text-xs font-mono font-black text-white bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-300 animate-pulse'
+          : 'text-xs font-mono font-semibold text-indigo-200 bg-indigo-900/80 px-2.5 py-1 rounded-lg border border-indigo-500';
+      }
+    }
+
     function startTimer() {
       secondsElapsed = 0;
+      examEndTime = Date.now() + EXAM_DURATION_SECONDS * 1000;
       clearInterval(timerInterval);
-      document.getElementById('header-timer').classList.remove('hidden');
+      const hTimer = document.getElementById('header-timer');
+      if (hTimer) hTimer.classList.remove('hidden');
+      updateTimerDisplay(EXAM_DURATION_SECONDS);
       timerInterval = setInterval(() => {
-        secondsElapsed++;
-        const timeStr = formatTime(secondsElapsed);
-        document.getElementById('quiz-timer').innerText = `⏱️ ${timeStr}`;
-        document.getElementById('header-timer').innerText = `⏱️ ${timeStr}`;
-      }, 1000);
+        const remaining = Math.max(0, Math.ceil((examEndTime - Date.now()) / 1000));
+        secondsElapsed = Math.min(EXAM_DURATION_SECONDS, EXAM_DURATION_SECONDS - remaining);
+        updateTimerDisplay(remaining);
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          triggerTimeoutSubmit();
+        }
+      }, 500);
     }
 
     function stopTimer() {
@@ -1309,6 +1349,42 @@ function updateMaDeBox() {
     function dismissAutoSubmitModal() {
       const submitModal = document.getElementById('auto-submit-modal');
       if (submitModal) submitModal.classList.add('hidden');
+    }
+
+    function triggerTimeoutSubmit() {
+      if (!quizInProgress || isAutoSubmitted) return;
+      // Nếu đang gõ dở câu trả lời ngắn ở câu hiện tại và chưa bấm xác nhận, tự động ghi nhận đáp án đó
+      const qData = currentQuiz[currentIndex];
+      if (qData && qData.type === 'short' && !userAnswersLog.some(l => l.qNum === qData.qNum)) {
+        const inp = document.getElementById('short-input');
+        const raw = (inp && !inp.disabled) ? inp.value.trim() : '';
+        if (raw) {
+          const val = parseShortNumber(raw);
+          const isCorrect = !isNaN(val) && Math.abs(val - qData.value) < 1e-6;
+          if (isCorrect) score++;
+          userAnswersLog.push({
+            qNum: qData.qNum,
+            type: 'short',
+            question: qData.q,
+            userAnswer: raw,
+            correctDisplay: qData.display,
+            isCorrect: isCorrect,
+            exp: qData.exp
+          });
+        }
+      }
+      isAutoSubmitted = true;
+      quizInProgress = false;
+      const ackModal = document.getElementById('violation-modal');
+      if (ackModal) ackModal.classList.add('hidden');
+      const timeoutModal = document.getElementById('timeout-modal');
+      if (timeoutModal) timeoutModal.classList.remove('hidden');
+      showResults(false, '', true);
+    }
+
+    function dismissTimeoutModal() {
+      const timeoutModal = document.getElementById('timeout-modal');
+      if (timeoutModal) timeoutModal.classList.add('hidden');
     }
 
     function startQuiz() {
@@ -1779,7 +1855,33 @@ function updateMaDeBox() {
       }
     }
 
-    function showResults(isAutoSubmit = false, violationMsg = "") {
+    function showResults(isAutoSubmit = false, violationMsg = "", isTimeout = false) {
+      currentQuiz.forEach(q => {
+        if (!userAnswersLog.some(l => l.qNum === q.qNum)) {
+          if (q.type === 'short') {
+            userAnswersLog.push({
+              qNum: q.qNum,
+              type: 'short',
+              question: q.q,
+              userAnswer: isTimeout ? '(Chưa trả lời - Hết giờ)' : '(Chưa trả lời)',
+              correctDisplay: q.display,
+              isCorrect: false,
+              exp: q.exp
+            });
+          } else {
+            userAnswersLog.push({
+              qNum: q.qNum,
+              question: q.q,
+              options: q.renderOptions || q.options,
+              selectedIdx: null,
+              correctIdx: q.correctIndex !== undefined ? q.correctIndex : q.answer,
+              isCorrect: false,
+              exp: q.exp
+            });
+          }
+        }
+      });
+
       const btnAll = document.getElementById('btn-rev-all');
       const btnWrong = document.getElementById('btn-rev-wrong');
       const wrongCount = userAnswersLog.filter(l => !l.isCorrect).length;
@@ -1788,6 +1890,7 @@ function updateMaDeBox() {
 
       quizInProgress = false;
       stopTimer();
+      document.getElementById('header-timer')?.classList.add('hidden');
       document.getElementById('quiz-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.remove('hidden');
 
@@ -1800,7 +1903,7 @@ function updateMaDeBox() {
       document.getElementById('res-score').innerText = `${finalScore10} / 10`;
       document.getElementById('res-correct').innerText = `${Number(score.toFixed(2))}/${currentQuiz.length}`;
       document.getElementById('res-percent').innerText = `${percent}%`;
-      document.getElementById('res-time').innerText = timeElapsedStr;
+      document.getElementById('res-time').innerText = isTimeout ? `${timeElapsedStr} (Hết giờ)` : timeElapsedStr;
 
       const now = new Date();
       const dateFormatted = `${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN')}`;
