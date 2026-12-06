@@ -65,7 +65,7 @@
     <div id="start-screen" class="glass-card w-full p-6 md:p-8 rounded-3xl shadow-xl border border-indigo-100 text-center">
       <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mx-auto text-3xl mb-3 shadow-inner">🚀</div>
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-100 border-2 border-emerald-400 text-emerald-950 text-xs rounded-full font-black mb-3 shadow-xs animate-bounce">
-        <span>⚡</span> <span>BÀI KIỂM TRA: CHẤM ĐIỂM &amp; XEM LỜI GIẢI SAU KHI NỘP BÀI</span>
+        <span>⚡</span> <span>BÀI KIỂM TRA: CHẤM ĐIỂM NGAY SAU KHI NỘP BÀI</span>
       </div>
       <h2 class="text-2xl font-black text-slate-800 uppercase tracking-tight">Kiểm Tra Thường Xuyên 3 (KTTX 3)<br><span class="text-base text-indigo-700 font-bold normal-case">Môn Giáo dục kinh tế và pháp luật 12 • 15 phút • GDKT&amp;PL 12</span></h2>
       <div class="mt-2 mb-3 flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -75,7 +75,7 @@
           <span>👈 KTTX 2</span>
         </a>
       </div>
-      <p class="text-slate-600 text-xs md:text-sm mt-1 mb-5 max-w-lg mx-auto">Đề gồm <b>10 câu</b> (5 câu trắc nghiệm + 5 câu trả lời ngắn), thời gian <b>15 phút</b>. Mỗi em làm <b>đúng mã đề riêng</b> do cô phân theo danh sách lớp. <b>Đáp án và lời giải chi tiết sẽ hiện sau khi em nộp bài.</b></p>
+      <p class="text-slate-600 text-xs md:text-sm mt-1 mb-5 max-w-lg mx-auto">Đề gồm <b>10 câu</b> (5 câu trắc nghiệm + 5 câu trả lời ngắn), thời gian <b>15 phút</b>. Mỗi em làm <b>đúng mã đề riêng</b> do cô phân theo danh sách lớp. <b>Sau khi nộp bài hệ thống sẽ hiển thị ngay kết quả điểm; đáp án và lời giải chi tiết sẽ mở sau khi cô giáo thông báo.</b></p>
       
       <div class="space-y-4 max-w-sm mx-auto text-left">
         <div>
@@ -226,8 +226,15 @@
         
       </div>
 
+      <!-- Thông báo tạm ẩn đáp án chi tiết -->
+      <div id="review-locked-notice" class="hidden mt-6 p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-center space-y-1.5">
+        <div class="text-2xl">🔒</div>
+        <div class="text-sm font-black text-amber-900 uppercase">Đáp án &amp; Lời giải chi tiết đang tạm ẩn</div>
+        <p class="text-xs text-amber-800 leading-relaxed">Hệ thống đã ghi nhận và lưu điểm của em lên sổ điểm của cô. Đáp án cùng lời giải chi tiết sẽ được mở khi cô giáo thông báo.</p>
+      </div>
+
       <!-- Khung xem lại bài làm chi tiết & lời giải thích -->
-      <div id="review-container" class="text-left mt-6 pt-5 border-t border-slate-200">
+      <div id="review-container" class="hidden text-left mt-6 pt-5 border-t border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <h3 class="font-black text-slate-800 text-base md:text-lg flex items-center gap-2">
             <span>📚</span> <span>Đáp Án &amp; Lời Giải Chi Tiết Từng Câu</span>
@@ -1124,6 +1131,7 @@
 };
 
 const EXAM_MODE = true;
+const SHOW_ANSWERS_AFTER_SUBMIT = false; // Đổi thành true khi cô giáo yêu cầu mở đáp án & lời giải
 let currentCode = '121';
 
 function assignExamCode(sClass, name) {
@@ -1213,7 +1221,10 @@ function updateMaDeBox() {
         }
       } else {
         if (banner) banner.classList.add('hidden');
-        if (lookupBox) lookupBox.classList.remove('hidden');
+        if (lookupBox) {
+          if (SHOW_ANSWERS_AFTER_SUBMIT) lookupBox.classList.remove('hidden');
+          else lookupBox.classList.add('hidden');
+        }
         if (startBtn) {
           startBtn.disabled = false;
           startBtn.className = 'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 text-xs sm:text-sm flex items-center justify-center gap-1.5';
@@ -2024,11 +2035,24 @@ function updateMaDeBox() {
         }
       }
 
-      const hasErrors = userAnswersLog.some(l => !l.isCorrect);
-      if (hasErrors) {
-        filterReview('wrong');
+      const reviewContainer = document.getElementById('review-container');
+      const reviewLockedNotice = document.getElementById('review-locked-notice');
+      if (SHOW_ANSWERS_AFTER_SUBMIT) {
+        if (reviewContainer) reviewContainer.classList.remove('hidden');
+        if (reviewLockedNotice) reviewLockedNotice.classList.add('hidden');
+        const hasErrors = userAnswersLog.some(l => !l.isCorrect);
+        if (hasErrors) {
+          filterReview('wrong');
+        } else {
+          filterReview('all');
+        }
       } else {
-        filterReview('all');
+        if (reviewContainer) reviewContainer.classList.add('hidden');
+        if (reviewLockedNotice) reviewLockedNotice.classList.remove('hidden');
+        const qm = document.getElementById('quick-matrix-container');
+        const rl = document.getElementById('review-list');
+        if (qm) qm.innerHTML = '';
+        if (rl) rl.innerHTML = '';
       }
 
       // TẠO MÃ NỘP BÀI ĐỘC NHẤT
@@ -2342,6 +2366,7 @@ function updateMaDeBox() {
     }
 
     function viewAnswerKeyDirectly() {
+      if (!SHOW_ANSWERS_AFTER_SUBMIT) return;
       // Khởi tạo câu hỏi theo thứ tự gốc chuẩn
       const rawBank = getBank(currentCode).map((q, idx) => ({ ...q, qNum: idx + 1 }));
 
@@ -2396,11 +2421,24 @@ function updateMaDeBox() {
       const syncStatus = document.getElementById('cloud-sync-status');
       if (syncStatus) syncStatus.classList.add('hidden');
 
-      const hasErrors = userAnswersLog.some(l => !l.isCorrect);
-      if (hasErrors) {
-        filterReview('wrong');
+      const reviewContainer = document.getElementById('review-container');
+      const reviewLockedNotice = document.getElementById('review-locked-notice');
+      if (SHOW_ANSWERS_AFTER_SUBMIT) {
+        if (reviewContainer) reviewContainer.classList.remove('hidden');
+        if (reviewLockedNotice) reviewLockedNotice.classList.add('hidden');
+        const hasErrors = userAnswersLog.some(l => !l.isCorrect);
+        if (hasErrors) {
+          filterReview('wrong');
+        } else {
+          filterReview('all');
+        }
       } else {
-        filterReview('all');
+        if (reviewContainer) reviewContainer.classList.add('hidden');
+        if (reviewLockedNotice) reviewLockedNotice.classList.remove('hidden');
+        const qm = document.getElementById('quick-matrix-container');
+        const rl = document.getElementById('review-list');
+        if (qm) qm.innerHTML = '';
+        if (rl) rl.innerHTML = '';
       }
       setTimeout(() => {
         document.getElementById('review-container')?.scrollIntoView({ behavior: 'smooth' });
@@ -2508,6 +2546,10 @@ function updateMaDeBox() {
     async function lookupMySubmissionResult() {
       if (isExamLocked()) {
         alert('Đề KTTX 3 chưa đến giờ mở (10:00 ngày 07/12/2026).');
+        return;
+      }
+      if (!SHOW_ANSWERS_AFTER_SUBMIT) {
+        alert('Cô giáo hiện đang tạm khóa xem đáp án chi tiết để bảo mật đề kiểm tra. Khi nào cô mở đáp án, em quay lại tra cứu nhé!');
         return;
       }
 
@@ -2634,6 +2676,11 @@ function updateMaDeBox() {
           syncStatus.innerHTML = `<span>✅</span> <span>Đã đồng bộ bài làm từ sổ điểm của Cô Kiều (Lần nộp mới nhất)</span>`;
           syncStatus.classList.remove('hidden');
         }
+
+        const reviewContainer = document.getElementById('review-container');
+        const reviewLockedNotice = document.getElementById('review-locked-notice');
+        if (reviewContainer) reviewContainer.classList.remove('hidden');
+        if (reviewLockedNotice) reviewLockedNotice.classList.add('hidden');
 
         const wrongList = parseWrongItems(latestSub.correctCount || '');
         if (wrongList.length > 0) {
