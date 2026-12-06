@@ -157,6 +157,11 @@
             <span id="badge-count-hk1" class="bg-indigo-900 text-white text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
           </button>
 
+          <button id="btn-quick-kttx3" onclick="switchLesson('kttx3')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 bg-amber-400 text-slate-950 ring-2 ring-amber-300 font-black shadow-md">
+            <span>📝</span> <span>KTTX 3</span>
+            <span id="badge-count-kttx3" class="bg-indigo-900 text-white text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
+          </button>
+
           <button id="btn-quick-kttx2" onclick="switchLesson('kttx2')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 bg-indigo-800/80 hover:bg-indigo-700 text-white">
             <span>📝</span> <span>KTTX 2</span>
             <span id="badge-count-kttx2" class="bg-amber-400 text-slate-950 text-[10px] px-1.5 py-0.5 rounded-full font-black">...</span>
@@ -616,6 +621,7 @@
       { id: 'kttx1', code: 'TX1', title: "Kiểm tra thường xuyên 1 (KTTX 1)", short: "KTTX 1", fileCode: "KTTX1", isExam: true },
       { id: 'kttx2', code: 'TX2', title: "Kiểm tra thường xuyên 2 (KTTX 2)", short: "KTTX 2", fileCode: "KTTX2", isExam: true },
       { id: 'hk1', code: 'HK1', title: "Đề Ôn tập Học kì I (Bài 1 - Bài 7)", short: "Đề HK1", fileCode: "OnTap_HocKi1", isExam: true },
+      { id: 'kttx3', code: 'TX3', title: "Kiểm tra thường xuyên 3 (KTTX 3 - Bài 5 đến 7)", short: "KTTX 3", fileCode: "KTTX3", isExam: true },
       ...ALL_16_LESSONS
     ];
 
@@ -624,6 +630,7 @@
       if (lessonId === 'kttx1') return MATRIX_ASSESSMENTS[1];
       if (lessonId === 'kttx2') return MATRIX_ASSESSMENTS[2];
       if (lessonId === 'hk1') return MATRIX_ASSESSMENTS.find(a => a.id === 'hk1');
+      if (lessonId === 'kttx3') return MATRIX_ASSESSMENTS.find(a => a.id === 'kttx3');
       const parsed = parseInt(lessonId, 10);
       return ALL_16_LESSONS.find(l => l.id === parsed) || {
         id: lessonId,
@@ -648,7 +655,7 @@
         if (u === 'all') {
           currentActiveLessonId = 'ALL';
           currentMainViewTab = 'matrix';
-        } else if (u === 'ktpl' || u === 'hk1' || u === 'kttx2' || u === 'kttx1') {
+        } else if (u === 'ktpl' || u === 'hk1' || u === 'kttx3' || u === 'kttx2' || u === 'kttx1') {
           currentActiveLessonId = u;
           currentMainViewTab = 'gradebook';
         } else {
@@ -685,7 +692,826 @@
     }
 
 
-const EXAM_BANK_HK1 = [
+const EXAM_BANKS_KTTX3 = {
+ "121": [
+  {
+   "qNum": 1,
+   "q": "Bước đầu tiên trong quy trình lập kế hoạch kinh doanh là gì?",
+   "options": [
+    "Xác định mục tiêu kinh doanh",
+    "Phân tích điều kiện thực hiện ý tưởng kinh doanh",
+    "Xác định định hướng, ý tưởng kinh doanh",
+    "Xác định chiến lược kinh doanh"
+   ],
+   "answer": 2,
+   "exp": "Quy trình 5 bước: Bước 1: Xác định định hướng, ý tưởng kinh doanh -> Bước 2: Xác định mục tiêu -> Bước 3: Phân tích điều kiện thực hiện -> Bước 4: Xác định chiến lược và kế hoạch tổ chức thực hiện -> Bước 5: Đánh giá rủi ro, biện pháp xử lí. Bước đầu tiên là xác định định hướng, ý tưởng kinh doanh."
+  },
+  {
+   "qNum": 2,
+   "q": "Doanh nghiệp thực hiện tốt trách nhiệm xã hội về kinh tế trong trường hợp nào sau đây?",
+   "options": [
+    "Tuân thủ các quy định của pháp luật về bảo vệ môi trường",
+    "Sản xuất hàng hóa chất lượng và nộp thuế đầy đủ",
+    "Tự nguyện đóng góp xây dựng trường học cho địa phương",
+    "Đối xử công bằng, trung thực với người lao động"
+   ],
+   "answer": 1,
+   "exp": "Trách nhiệm kinh tế: hoạt động sản xuất, kinh doanh hiệu quả, cung ứng hàng hoá chất lượng, đóng góp ngân sách. Tuân thủ pháp luật về môi trường là trách nhiệm pháp lí; đóng góp xây trường là trách nhiệm nhân văn; đối xử công bằng với người lao động là trách nhiệm đạo đức."
+  },
+  {
+   "qNum": 3,
+   "q": "Việc thực hiện tốt trách nhiệm xã hội giúp doanh nghiệp đạt được lợi ích nào sau đây?",
+   "options": [
+    "Được miễn toàn bộ nghĩa vụ nộp thuế",
+    "Không cần tuân thủ quy định pháp luật",
+    "Được tự ý tăng giá bán hàng hóa",
+    "Nâng cao uy tín, thương hiệu"
+   ],
+   "answer": 3,
+   "exp": "Thực hiện tốt trách nhiệm xã hội giúp doanh nghiệp nâng cao uy tín, thương hiệu và lợi thế cạnh tranh. Doanh nghiệp vẫn phải nộp thuế, tuân thủ pháp luật và không được tự ý tăng giá."
+  },
+  {
+   "qNum": 4,
+   "q": "Công ty Z sản xuất hàng hóa đạt chất lượng tốt, giá cả hợp lí, nộp thuế đầy đủ nhưng chưa từng tham gia hoạt động từ thiện. Công ty Z đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế và pháp lí",
+    "Kinh tế và nhân văn",
+    "Pháp lí và đạo đức",
+    "Đạo đức và nhân văn"
+   ],
+   "answer": 0,
+   "exp": "Sản xuất hàng chất lượng, giá hợp lí là trách nhiệm kinh tế; nộp thuế đầy đủ là trách nhiệm pháp lí. Công ty chưa tham gia từ thiện nên chưa thể hiện trách nhiệm nhân văn."
+  },
+  {
+   "qNum": 5,
+   "q": "Bước đầu tiên trong 5 bước quản lí thu, chi trong gia đình là gì?",
+   "options": [
+    "Xác định nguồn thu nhập",
+    "Thảo luận, xác định mục tiêu tài chính",
+    "Thống nhất các khoản chi thiết yếu và không thiết yếu",
+    "Thống nhất tỉ lệ phân chia thu nhập"
+   ],
+   "answer": 1,
+   "exp": "Quy trình: Bước 1: Thảo luận xác định mục tiêu tài chính -> Bước 2: Xác định nguồn thu nhập -> Bước 3: Thống nhất các khoản chi thiết yếu, không thiết yếu -> Bước 4: Thống nhất tỉ lệ phân chia thu nhập -> Bước 5: Thực hiện, ghi chép và điều chỉnh."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Chị H mở một cửa hàng đồ uống với số vốn đầu tư ban đầu là 540 triệu đồng và tổng chi phí hằng tháng là 45 triệu đồng. Chị H dự kiến hoàn vốn đầu tư ban đầu sau 9 tháng. Hỏi chị H cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "105 triệu đồng/tháng",
+   "value": 105,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 540 : 9 = 60 triệu đồng; doanh thu = 45 + 60 = 105 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Anh K mở một quán ăn với số vốn đầu tư ban đầu là 420 triệu đồng. Mỗi tháng, quán đạt doanh thu 95 triệu đồng và tổng chi phí là 25 triệu đồng. Hỏi anh K hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "6 tháng",
+   "value": 6,
+   "exp": "Lợi nhuận mỗi tháng = 95 − 25 = 70 triệu đồng; thời gian hoàn vốn = 420 : 70 = 6 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Chị Lan mở một tiệm bánh. Mỗi tháng, tiệm đạt doanh thu 150 triệu đồng và tổng chi phí là 60 triệu đồng. Chị Lan dự kiến hoàn vốn đầu tư ban đầu sau 5 tháng. Hỏi số vốn đầu tư ban đầu của chị Lan là bao nhiêu?",
+   "display": "450 triệu đồng",
+   "value": 450,
+   "exp": "Lợi nhuận mỗi tháng = 150 − 60 = 90 triệu đồng; vốn đầu tư ban đầu = 90 × 5 = 450 triệu đồng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình anh Hùng có thu nhập 54 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình anh Hùng dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "16,2 triệu đồng",
+   "value": 16.2,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 54 × 30% = 16,2 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình anh Bình muốn tiết kiệm được 200 triệu đồng trong 10 tháng và dự định dành 25% thu nhập để tiết kiệm. Hỏi thu nhập hằng tháng của gia đình anh Bình cần đạt bao nhiêu để thực hiện được mục tiêu trên?",
+   "display": "80 triệu đồng/tháng",
+   "value": 80,
+   "exp": "Cần tiết kiệm mỗi tháng = 200 : 10 = 20 triệu đồng; thu nhập cần có = 20 : 25% = 80 triệu đồng/tháng."
+  }
+ ],
+ "122": [
+  {
+   "qNum": 1,
+   "q": "Nội dung nào sau đây KHÔNG thuộc 6 nội dung cơ bản của kế hoạch kinh doanh?",
+   "options": [
+    "Xác định mục tiêu kinh doanh",
+    "Phân tích điều kiện thực hiện ý tưởng kinh doanh",
+    "Huy động vốn từ ngân hàng",
+    "Đánh giá rủi ro tiềm ẩn và giải pháp"
+   ],
+   "answer": 2,
+   "exp": "Kế hoạch kinh doanh gồm 6 nội dung cơ bản: ý tưởng, mục tiêu, phân tích điều kiện thực hiện, chiến lược, kế hoạch tổ chức thực hiện chiến lược, đánh giá rủi ro và giải pháp. Huy động vốn từ ngân hàng không phải là một nội dung cơ bản độc lập."
+  },
+  {
+   "qNum": 2,
+   "q": "Hành vi nào sau đây thể hiện doanh nghiệp thực hiện trách nhiệm xã hội về pháp lí?",
+   "options": [
+    "Nộp thuế đầy đủ, đúng hạn",
+    "Sản xuất hàng hóa chất lượng",
+    "Tài trợ xây cầu cho địa phương",
+    "Đối xử công bằng với người lao động"
+   ],
+   "answer": 0,
+   "exp": "Nộp thuế đầy đủ, đúng hạn là tuân thủ quy định của pháp luật, thể hiện trách nhiệm pháp lí. Sản xuất hàng chất lượng là trách nhiệm kinh tế; tài trợ xây cầu là nhân văn; đối xử công bằng là đạo đức."
+  },
+  {
+   "qNum": 3,
+   "q": "Doanh nghiệp xả chất thải chưa qua xử lí ra môi trường thể hiện doanh nghiệp chưa thực hiện tốt hình thức trách nhiệm xã hội nào?",
+   "options": [
+    "Kinh tế",
+    "Pháp lí",
+    "Đạo đức",
+    "Nhân văn"
+   ],
+   "answer": 1,
+   "exp": "Pháp luật bắt buộc doanh nghiệp xử lí chất thải đạt chuẩn trước khi xả ra môi trường; vi phạm quy định này là chưa thực hiện tốt trách nhiệm pháp lí."
+  },
+  {
+   "qNum": 4,
+   "q": "Khi phát hiện doanh nghiệp có hành vi vi phạm pháp luật, công dân nên làm gì?",
+   "options": [
+    "Im lặng, không can thiệp",
+    "Tự ý xử phạt doanh nghiệp",
+    "Rủ mọi người phá hoại tài sản doanh nghiệp",
+    "Phản ánh, tố cáo với cơ quan có thẩm quyền"
+   ],
+   "answer": 3,
+   "exp": "Công dân có trách nhiệm phản ánh, tố cáo hành vi vi phạm với cơ quan có thẩm quyền. Không được im lặng, tự ý xử phạt hay phá hoại tài sản của người khác."
+  },
+  {
+   "qNum": 5,
+   "q": "Theo quy tắc 50:30:20, tỉ lệ thu nhập dành cho chi tiêu thiết yếu là bao nhiêu?",
+   "options": [
+    "20%",
+    "30%",
+    "50%",
+    "10%"
+   ],
+   "answer": 2,
+   "exp": "Quy tắc 50:30:20: 50% cho chi tiêu thiết yếu, 30% cho các mục tiêu tài chính (tiết kiệm, trả nợ, quỹ dự phòng), 20% cho chi tiêu cá nhân."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Chị Phương mở một quán cà phê với số vốn đầu tư ban đầu là 630 triệu đồng và tổng chi phí hằng tháng là 50 triệu đồng. Chị Phương dự kiến hoàn vốn đầu tư ban đầu sau 7 tháng. Hỏi chị Phương cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "140 triệu đồng/tháng",
+   "value": 140,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 630 : 7 = 90 triệu đồng; doanh thu = 50 + 90 = 140 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Anh Đức mở một cửa hàng tạp hóa với số vốn đầu tư ban đầu là 320 triệu đồng. Mỗi tháng, cửa hàng đạt doanh thu 90 triệu đồng và tổng chi phí là 50 triệu đồng. Hỏi anh Đức hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "8 tháng",
+   "value": 8,
+   "exp": "Lợi nhuận mỗi tháng = 90 − 50 = 40 triệu đồng; thời gian hoàn vốn = 320 : 40 = 8 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Chị Ngọc mở một shop quần áo. Mỗi tháng, shop đạt doanh thu 130 triệu đồng và tổng chi phí là 55 triệu đồng. Chị Ngọc dự kiến hoàn vốn đầu tư ban đầu sau 4 tháng. Hỏi số vốn đầu tư ban đầu của chị Ngọc là bao nhiêu?",
+   "display": "300 triệu đồng",
+   "value": 300,
+   "exp": "Lợi nhuận mỗi tháng = 130 − 55 = 75 triệu đồng; vốn đầu tư ban đầu = 75 × 4 = 300 triệu đồng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình anh Sơn có thu nhập 42 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình anh Sơn dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "12,6 triệu đồng",
+   "value": 12.6,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 42 × 30% = 12,6 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Trâm có thu nhập 72 triệu đồng/tháng và dành 25% thu nhập để tiết kiệm. Hỏi gia đình chị Trâm cần bao nhiêu tháng để tiết kiệm được 216 triệu đồng?",
+   "display": "12 tháng",
+   "value": 12,
+   "exp": "Tiết kiệm mỗi tháng = 72 × 25% = 18 triệu đồng; thời gian = 216 : 18 = 12 tháng."
+  }
+ ],
+ "123": [
+  {
+   "qNum": 1,
+   "q": "Mục tiêu kinh doanh phải đảm bảo yêu cầu nào sau đây?",
+   "options": [
+    "Cụ thể, đo lường được, khả thi, có thời hạn",
+    "Chung chung, khó đo lường",
+    "Càng cao càng tốt, không cần thời hạn",
+    "Chỉ cần phù hợp với sở thích chủ doanh nghiệp"
+   ],
+   "answer": 0,
+   "exp": "Mục tiêu kinh doanh cần cụ thể, đo lường được, khả thi và có thời hạn thực hiện rõ ràng."
+  },
+  {
+   "qNum": 2,
+   "q": "Nội dung nào sau đây thể hiện trách nhiệm xã hội về kinh tế của doanh nghiệp?",
+   "options": [
+    "Tự nguyện ủng hộ quỹ vì người nghèo ở địa phương",
+    "Chấp hành nghiêm quy định về an toàn lao động",
+    "Tự nguyện xây nhà tình nghĩa cho gia đình chính sách",
+    "Sản xuất hàng hóa an toàn, chất lượng"
+   ],
+   "answer": 3,
+   "exp": "Sản xuất hàng hoá an toàn, chất lượng gắn với hoạt động kinh doanh hiệu quả: trách nhiệm kinh tế. Ủng hộ quỹ, xây nhà tình nghĩa là trách nhiệm nhân văn; chấp hành quy định an toàn lao động là trách nhiệm pháp lí."
+  },
+  {
+   "qNum": 3,
+   "q": "Doanh nghiệp tự nguyện đầu tư hệ thống xử lí nước thải hiện đại hơn mức luật quy định thể hiện hình thức trách nhiệm xã hội nào?",
+   "options": [
+    "Kinh tế",
+    "Pháp lí",
+    "Đạo đức",
+    "Nhân văn"
+   ],
+   "answer": 2,
+   "exp": "Làm tốt hơn mức pháp luật yêu cầu, vì môi trường và cộng đồng, là thể hiện trách nhiệm đạo đức (không phải pháp lí vì vượt mức bắt buộc)."
+  },
+  {
+   "qNum": 4,
+   "q": "Khi mua hàng, người tiêu dùng thể hiện trách nhiệm xã hội bằng cách nào sau đây?",
+   "options": [
+    "Chỉ chọn mua hàng hoá có giá rẻ nhất trên thị trường",
+    "Chọn sản phẩm của doanh nghiệp có trách nhiệm xã hội",
+    "Mua hàng không lấy hoá đơn để được người bán giảm giá",
+    "Chỉ quan tâm đến mẫu mã, không quan tâm đến nguồn gốc"
+   ],
+   "answer": 1,
+   "exp": "Người tiêu dùng ủng hộ doanh nghiệp thực hiện tốt trách nhiệm xã hội bằng cách chọn sản phẩm của các doanh nghiệp đó; các cách còn lại là thiếu trách nhiệm."
+  },
+  {
+   "qNum": 5,
+   "q": "Bước nào trong 5 bước quản lí thu, chi trong gia đình là thống nhất tỉ lệ phân chia thu nhập?",
+   "options": [
+    "Bước 1",
+    "Bước 2",
+    "Bước 4",
+    "Bước 5"
+   ],
+   "answer": 2,
+   "exp": "Bước 1: mục tiêu tài chính; Bước 2: nguồn thu nhập; Bước 3: các khoản chi thiết yếu, không thiết yếu; Bước 4: thống nhất tỉ lệ phân chia thu nhập; Bước 5: thực hiện, ghi chép, điều chỉnh."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Anh Tùng mở một tiệm sửa xe với số vốn đầu tư ban đầu là 560 triệu đồng và tổng chi phí hằng tháng là 40 triệu đồng. Anh Tùng dự kiến hoàn vốn đầu tư ban đầu sau 8 tháng. Hỏi anh Tùng cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "110 triệu đồng/tháng",
+   "value": 110,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 560 : 8 = 70 triệu đồng; doanh thu = 40 + 70 = 110 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Chị Quỳnh mở một quán ăn sáng với số vốn đầu tư ban đầu là 450 triệu đồng. Mỗi tháng, quán đạt doanh thu 100 triệu đồng và tổng chi phí là 25 triệu đồng. Hỏi chị Quỳnh hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "6 tháng",
+   "value": 6,
+   "exp": "Lợi nhuận mỗi tháng = 100 − 25 = 75 triệu đồng; thời gian hoàn vốn = 450 : 75 = 6 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Anh Vinh mở một cửa hàng hoa với số vốn đầu tư ban đầu là 360 triệu đồng và dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Mỗi tháng, cửa hàng đạt doanh thu 100 triệu đồng. Hỏi tổng chi phí hằng tháng của cửa hàng tối đa là bao nhiêu để anh Vinh hoàn vốn đúng như dự kiến?",
+   "display": "40 triệu đồng/tháng",
+   "value": 40,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 360 : 6 = 60 triệu đồng; chi phí tối đa = 100 − 60 = 40 triệu đồng/tháng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình ông Bảo có thu nhập 66 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình ông Bảo dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "19,8 triệu đồng",
+   "value": 19.8,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 66 × 30% = 19,8 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Chi muốn tiết kiệm được 150 triệu đồng trong 10 tháng và dự định dành 30% thu nhập để tiết kiệm. Hỏi thu nhập hằng tháng của gia đình chị Chi cần đạt bao nhiêu để thực hiện được mục tiêu trên?",
+   "display": "50 triệu đồng/tháng",
+   "value": 50,
+   "exp": "Cần tiết kiệm mỗi tháng = 150 : 10 = 15 triệu đồng; thu nhập cần có = 15 : 30% = 50 triệu đồng/tháng."
+  }
+ ],
+ "124": [
+  {
+   "qNum": 1,
+   "q": "Một ý tưởng kinh doanh tốt cần đảm bảo yêu cầu nào sau đây?",
+   "options": [
+    "Sáng tạo, khả thi, có khả năng sinh lợi",
+    "Càng độc lạ càng tốt, không cần quan tâm thị trường",
+    "Chỉ cần vốn lớn là thành công",
+    "Bắt chước mô hình đang hot trên mạng"
+   ],
+   "answer": 0,
+   "exp": "Ý tưởng kinh doanh tốt cần sáng tạo, khả thi và có khả năng sinh lợi. Chỉ độc lạ, chỉ có vốn hay bắt chước đơn thuần đều chưa đủ."
+  },
+  {
+   "qNum": 2,
+   "q": "Doanh nghiệp quảng cáo đúng sự thật về chất lượng sản phẩm thể hiện hình thức trách nhiệm xã hội nào?",
+   "options": [
+    "Kinh tế",
+    "Pháp lí",
+    "Đạo đức",
+    "Nhân văn"
+   ],
+   "answer": 2,
+   "exp": "Trung thực, không lừa dối khách hàng khi quảng cáo là chuẩn mực đạo đức kinh doanh, thể hiện trách nhiệm đạo đức."
+  },
+  {
+   "qNum": 3,
+   "q": "Việc doanh nghiệp thực hiện tốt trách nhiệm xã hội mang lại ý nghĩa nào cho xã hội?",
+   "options": [
+    "Giúp doanh nghiệp trốn thuế một cách hợp pháp",
+    "Giải quyết việc làm, bảo vệ môi trường",
+    "Giúp doanh nghiệp độc quyền toàn bộ thị trường",
+    "Giúp doanh nghiệp không cần quảng cáo sản phẩm"
+   ],
+   "answer": 1,
+   "exp": "Đối với xã hội, doanh nghiệp thực hiện tốt trách nhiệm xã hội góp phần giải quyết việc làm, bảo vệ môi trường, hỗ trợ cộng đồng và phát triển bền vững."
+  },
+  {
+   "qNum": 4,
+   "q": "Công ty M sản xuất đồ chơi trẻ em, đảm bảo chất lượng an toàn, trả lương đầy đủ cho công nhân, nộp thuế đúng hạn nhưng chưa có hoạt động hỗ trợ cộng đồng. Công ty M đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế và pháp lí",
+    "Kinh tế và nhân văn",
+    "Pháp lí và đạo đức",
+    "Đạo đức và nhân văn"
+   ],
+   "answer": 0,
+   "exp": "Sản xuất đồ chơi chất lượng, an toàn: trách nhiệm kinh tế; trả lương đầy đủ, nộp thuế đúng hạn: trách nhiệm pháp lí. Chưa có hoạt động hỗ trợ cộng đồng nên chưa có trách nhiệm nhân văn."
+  },
+  {
+   "qNum": 5,
+   "q": "Theo quy tắc 50:30:20, tỉ lệ thu nhập dành cho các mục tiêu tài chính là bao nhiêu?",
+   "options": [
+    "20%",
+    "50%",
+    "10%",
+    "30%"
+   ],
+   "answer": 3,
+   "exp": "Quy tắc 50:30:20: 50% chi tiêu thiết yếu, 30% các mục tiêu tài chính (tiết kiệm, trả nợ, quỹ dự phòng), 20% chi tiêu cá nhân."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Chị Giang mở một cửa hàng mỹ phẩm với số vốn đầu tư ban đầu là 810 triệu đồng và tổng chi phí hằng tháng là 70 triệu đồng. Chị Giang dự kiến hoàn vốn đầu tư ban đầu sau 9 tháng. Hỏi chị Giang cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "160 triệu đồng/tháng",
+   "value": 160,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 810 : 9 = 90 triệu đồng; doanh thu = 70 + 90 = 160 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Anh Long mở một quán trà sữa với số vốn đầu tư ban đầu là 270 triệu đồng. Mỗi tháng, quán đạt doanh thu 85 triệu đồng và tổng chi phí là 40 triệu đồng. Hỏi anh Long hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "6 tháng",
+   "value": 6,
+   "exp": "Lợi nhuận mỗi tháng = 85 − 40 = 45 triệu đồng; thời gian hoàn vốn = 270 : 45 = 6 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Chị Dung mở một tiệm may. Mỗi tháng, tiệm đạt doanh thu 180 triệu đồng và tổng chi phí là 80 triệu đồng. Chị Dung dự kiến hoàn vốn đầu tư ban đầu sau 5 tháng. Hỏi số vốn đầu tư ban đầu của chị Dung là bao nhiêu?",
+   "display": "500 triệu đồng",
+   "value": 500,
+   "exp": "Lợi nhuận mỗi tháng = 180 − 80 = 100 triệu đồng; vốn đầu tư ban đầu = 100 × 5 = 500 triệu đồng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình anh Dũng có thu nhập 36 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình anh Dũng dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "10,8 triệu đồng",
+   "value": 10.8,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 36 × 30% = 10,8 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Hà có thu nhập 70 triệu đồng/tháng. Mỗi tháng, gia đình dành 21 triệu đồng để tiết kiệm và 14 triệu đồng cho chi tiêu cá nhân. Hỏi chi tiêu thiết yếu của gia đình tối đa là bao nhiêu?",
+   "display": "35 triệu đồng",
+   "value": 35,
+   "exp": "Chi tiêu thiết yếu tối đa = 70 − 21 − 14 = 35 triệu đồng."
+  }
+ ],
+ "125": [
+  {
+   "qNum": 1,
+   "q": "Khi phân tích điều kiện thực hiện ý tưởng kinh doanh, người lập kế hoạch cần phân tích nội dung nào sau đây?",
+   "options": [
+    "Sản phẩm, khách hàng, đối thủ, điểm mạnh – yếu",
+    "Chỉ cần phân tích lợi nhuận dự kiến trong năm đầu tiên",
+    "Chỉ cần phân tích số vốn hiện có của chủ doanh nghiệp",
+    "Chỉ cần phân tích sở thích cá nhân của người kinh doanh"
+   ],
+   "answer": 0,
+   "exp": "Phân tích điều kiện thực hiện gồm: sản phẩm/dịch vụ, khách hàng, đối thủ cạnh tranh, điểm mạnh – điểm yếu, yếu tố pháp lí... chứ không chỉ một yếu tố đơn lẻ."
+  },
+  {
+   "qNum": 2,
+   "q": "Doanh nghiệp thực hiện trách nhiệm xã hội về nhân văn trong trường hợp nào sau đây?",
+   "options": [
+    "Nộp thuế đầy đủ, đúng hạn cho ngân sách nhà nước",
+    "Trả lương đầy đủ, đúng hạn cho người lao động",
+    "Khám sức khỏe miễn phí cho người dân",
+    "Chấp hành nghiêm quy định về an toàn lao động"
+   ],
+   "answer": 2,
+   "exp": "Khám sức khoẻ miễn phí cho người dân là hoạt động tự nguyện vì cộng đồng: trách nhiệm nhân văn. Nộp thuế, trả lương đúng hạn, chấp hành an toàn lao động là trách nhiệm pháp lí."
+  },
+  {
+   "qNum": 3,
+   "q": "Nội dung nào sau đây thuộc trách nhiệm xã hội về pháp lí của doanh nghiệp?",
+   "options": [
+    "Sản xuất hàng hóa chất lượng",
+    "Tài trợ học bổng cho học sinh nghèo",
+    "Đối xử công bằng với người lao động",
+    "Nộp thuế đầy đủ, đúng hạn"
+   ],
+   "answer": 3,
+   "exp": "Nộp thuế đầy đủ, đúng hạn là tuân thủ pháp luật: trách nhiệm pháp lí. Sản xuất hàng chất lượng là kinh tế; tài trợ học bổng là nhân văn; đối xử công bằng là đạo đức."
+  },
+  {
+   "qNum": 4,
+   "q": "Công ty N chuyên sản xuất nước uống đóng chai, đảm bảo vệ sinh an toàn thực phẩm, đóng bảo hiểm đầy đủ cho người lao động, tích cực tham gia chương trình “Nước sạch cho vùng cao”. Công ty N đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế, pháp lí và nhân văn",
+    "Kinh tế, pháp lí và đạo đức",
+    "Kinh tế, đạo đức và nhân văn",
+    "Pháp lí, đạo đức và nhân văn"
+   ],
+   "answer": 0,
+   "exp": "Sản xuất nước uống an toàn: kinh tế; đóng bảo hiểm đầy đủ cho người lao động: pháp lí; tham gia chương trình “Nước sạch cho vùng cao”: nhân văn."
+  },
+  {
+   "qNum": 5,
+   "q": "Thói quen chi tiêu nào sau đây là tích cực?",
+   "options": [
+    "Chi tiêu theo cảm xúc, thích gì mua nấy",
+    "Ghi chép các khoản thu, chi hằng tháng",
+    "Vay nợ để mua sắm hàng hiệu",
+    "Không bao giờ tiết kiệm"
+   ],
+   "answer": 1,
+   "exp": "Ghi chép các khoản thu, chi hằng tháng giúp kiểm soát chi tiêu và điều chỉnh kế hoạch: thói quen tích cực. Các thói quen còn lại đều không tích cực."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Anh Minh mở một cửa hàng điện tử với số vốn đầu tư ban đầu là 480 triệu đồng và tổng chi phí hằng tháng là 55 triệu đồng. Anh Minh dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Hỏi anh Minh cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "135 triệu đồng/tháng",
+   "value": 135,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 480 : 6 = 80 triệu đồng; doanh thu = 55 + 80 = 135 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Chị Oanh mở một quán cơm với số vốn đầu tư ban đầu là 540 triệu đồng. Mỗi tháng, quán đạt doanh thu 110 triệu đồng và tổng chi phí là 20 triệu đồng. Hỏi chị Oanh hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "6 tháng",
+   "value": 6,
+   "exp": "Lợi nhuận mỗi tháng = 110 − 20 = 90 triệu đồng; thời gian hoàn vốn = 540 : 90 = 6 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Anh Quân mở một tiệm photocopy với số vốn đầu tư ban đầu là 250 triệu đồng và dự kiến hoàn vốn đầu tư ban đầu sau 5 tháng. Mỗi tháng, tiệm đạt doanh thu 95 triệu đồng. Hỏi tổng chi phí hằng tháng của tiệm tối đa là bao nhiêu để anh Quân hoàn vốn đúng như dự kiến?",
+   "display": "45 triệu đồng/tháng",
+   "value": 45,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 250 : 5 = 50 triệu đồng; chi phí tối đa = 95 − 50 = 45 triệu đồng/tháng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình bà Kim có thu nhập 58 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình bà Kim dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "17,4 triệu đồng",
+   "value": 17.4,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 58 × 30% = 17,4 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình anh Phú có thu nhập 44 triệu đồng/tháng và dành 25% thu nhập để tiết kiệm. Hỏi gia đình anh Phú cần bao nhiêu tháng để tiết kiệm được 132 triệu đồng?",
+   "display": "12 tháng",
+   "value": 12,
+   "exp": "Tiết kiệm mỗi tháng = 44 × 25% = 11 triệu đồng; thời gian = 132 : 11 = 12 tháng."
+  }
+ ],
+ "126": [
+  {
+   "qNum": 1,
+   "q": "Nội dung nào sau đây thuộc về chiến lược kinh doanh?",
+   "options": [
+    "Kế hoạch bán hàng và tiếp thị",
+    "Xác định định hướng, ý tưởng kinh doanh ban đầu",
+    "Đánh giá rủi ro tiềm ẩn và giải pháp xử lí",
+    "Xác định mục tiêu kinh doanh ngắn hạn, trung hạn"
+   ],
+   "answer": 0,
+   "exp": "Theo đáp án của đề, kế hoạch bán hàng và tiếp thị thuộc chiến lược/kế hoạch hoạt động kinh doanh. Ý tưởng, mục tiêu, đánh giá rủi ro là các nội dung/bước riêng khác của kế hoạch kinh doanh."
+  },
+  {
+   "qNum": 2,
+   "q": "Hình thức nào sau đây thuộc trách nhiệm xã hội về đạo đức?",
+   "options": [
+    "Nộp thuế đầy đủ, đúng hạn cho ngân sách nhà nước",
+    "Sản xuất hàng hóa đảm bảo chất lượng, an toàn cho người tiêu dùng",
+    "Đối xử công bằng, trung thực với người lao động",
+    "Tự nguyện tài trợ xây trường học cho địa phương"
+   ],
+   "answer": 2,
+   "exp": "Đối xử công bằng, trung thực với người lao động là chuẩn mực đạo đức kinh doanh. Nộp thuế là pháp lí; sản xuất hàng chất lượng là kinh tế; tài trợ xây trường là nhân văn."
+  },
+  {
+   "qNum": 3,
+   "q": "Doanh nghiệp thực hiện trách nhiệm xã hội về pháp lí trong trường hợp nào sau đây?",
+   "options": [
+    "Tự nguyện trồng cây xanh quanh nhà máy để giảm bụi",
+    "Tuân thủ quy định về phòng cháy, chữa cháy",
+    "Tài trợ học bổng cho học sinh nghèo",
+    "Sản xuất hàng hóa đảm bảo chất lượng, an toàn"
+   ],
+   "answer": 1,
+   "exp": "Tuân thủ quy định về phòng cháy, chữa cháy là chấp hành pháp luật, thể hiện trách nhiệm pháp lí. Tự nguyện trồng cây là đạo đức; tài trợ học bổng là nhân văn."
+  },
+  {
+   "qNum": 4,
+   "q": "Công ty P kinh doanh đồ điện tử, bán hàng đúng giá niêm yết, bảo hành đầy đủ, nộp thuế đúng hạn, thường xuyên tổ chức chương trình tặng quà cho trẻ em nghèo. Công ty P đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế, pháp lí và đạo đức",
+    "Kinh tế, đạo đức và nhân văn",
+    "Pháp lí, đạo đức và nhân văn",
+    "Kinh tế, pháp lí và nhân văn"
+   ],
+   "answer": 3,
+   "exp": "Kinh doanh hiệu quả, bảo hành đầy đủ: kinh tế; bán đúng giá niêm yết, nộp thuế đúng hạn: pháp lí; tặng quà cho trẻ em nghèo: nhân văn."
+  },
+  {
+   "qNum": 5,
+   "q": "Quản lí thu, chi trong gia đình là việc làm nào sau đây?",
+   "options": [
+    "Xác định nguồn thu, thống nhất các khoản chi tiêu",
+    "Chỉ ghi chép lại các khoản tiền đã chi tiêu trong tháng",
+    "Chỉ tiết kiệm tiền, hạn chế tối đa mọi khoản chi tiêu",
+    "Giao toàn bộ tiền của gia đình cho một người giữ hộ"
+   ],
+   "answer": 0,
+   "exp": "Quản lí thu, chi gồm xác định các nguồn thu và thống nhất các khoản chi tiêu phù hợp để đáp ứng nhu cầu của các thành viên và đạt mục tiêu tài chính. Chỉ ghi chép, chỉ tiết kiệm hay giao tiền cho một người là chưa đầy đủ."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Chị Uyên mở một shop giày với số vốn đầu tư ban đầu là 660 triệu đồng và tổng chi phí hằng tháng là 55 triệu đồng. Chị Uyên dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Hỏi chị Uyên cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "165 triệu đồng/tháng",
+   "value": 165,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 660 : 6 = 110 triệu đồng; doanh thu = 55 + 110 = 165 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Anh Hoàng mở một quán bún với số vốn đầu tư ban đầu là 490 triệu đồng. Mỗi tháng, quán đạt doanh thu 115 triệu đồng và tổng chi phí là 45 triệu đồng. Hỏi anh Hoàng hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "7 tháng",
+   "value": 7,
+   "exp": "Lợi nhuận mỗi tháng = 115 − 45 = 70 triệu đồng; thời gian hoàn vốn = 490 : 70 = 7 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Chị Yến mở một cửa hàng văn phòng phẩm. Mỗi tháng, cửa hàng đạt doanh thu 105 triệu đồng và tổng chi phí là 40 triệu đồng. Chị Yến dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Hỏi số vốn đầu tư ban đầu của chị Yến là bao nhiêu?",
+   "display": "390 triệu đồng",
+   "value": 390,
+   "exp": "Lợi nhuận mỗi tháng = 105 − 40 = 65 triệu đồng; vốn đầu tư ban đầu = 65 × 6 = 390 triệu đồng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình anh Xuân có thu nhập 52 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình anh Xuân dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "15,6 triệu đồng",
+   "value": 15.6,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 52 × 30% = 15,6 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Thảo muốn tiết kiệm được 168 triệu đồng trong 12 tháng và dự định dành 35% thu nhập để tiết kiệm. Hỏi thu nhập hằng tháng của gia đình chị Thảo cần đạt bao nhiêu để thực hiện được mục tiêu trên?",
+   "display": "40 triệu đồng/tháng",
+   "value": 40,
+   "exp": "Cần tiết kiệm mỗi tháng = 168 : 12 = 14 triệu đồng; thu nhập cần có = 14 : 35% = 40 triệu đồng/tháng."
+  }
+ ],
+ "127": [
+  {
+   "qNum": 1,
+   "q": "Lập kế hoạch kinh doanh giúp chủ doanh nghiệp đạt được điều gì?",
+   "options": [
+    "Đảm bảo chắc chắn doanh nghiệp không gặp bất kì rủi ro nào",
+    "Không cần huy động thêm vốn từ bất kì nguồn nào khác",
+    "Được miễn toàn bộ các thủ tục pháp lí khi kinh doanh",
+    "Xác định rõ mục tiêu và phân bổ hợp lí các nguồn lực"
+   ],
+   "answer": 3,
+   "exp": "Lập kế hoạch kinh doanh giúp xác định rõ mục tiêu, phân bổ hợp lí các nguồn lực và chủ động ứng phó rủi ro; không thể bảo đảm tuyệt đối không có rủi ro hay miễn thủ tục pháp lí."
+  },
+  {
+   "qNum": 2,
+   "q": "Doanh nghiệp đảm bảo an toàn lao động cho công nhân thể hiện hình thức trách nhiệm xã hội nào?",
+   "options": [
+    "Kinh tế",
+    "Pháp lí",
+    "Đạo đức",
+    "Nhân văn"
+   ],
+   "answer": 1,
+   "exp": "Bảo đảm an toàn lao động là thực hiện quy định của pháp luật lao động: trách nhiệm pháp lí."
+  },
+  {
+   "qNum": 3,
+   "q": "Doanh nghiệp tạo việc làm ổn định cho người lao động địa phương thể hiện hình thức trách nhiệm xã hội nào?",
+   "options": [
+    "Pháp lí",
+    "Đạo đức",
+    "Kinh tế",
+    "Nhân văn"
+   ],
+   "answer": 2,
+   "exp": "Tạo việc làm, thu nhập ổn định cho người lao động là biểu hiện của trách nhiệm kinh tế của doanh nghiệp."
+  },
+  {
+   "qNum": 4,
+   "q": "Công ty H vừa xây dựng hệ thống xử lí nước thải đạt chuẩn, vừa tài trợ học bổng cho học sinh nghèo. Công ty H đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế và pháp lí",
+    "Kinh tế và nhân văn",
+    "Pháp lí và nhân văn",
+    "Đạo đức và nhân văn"
+   ],
+   "answer": 2,
+   "exp": "Xây dựng hệ thống xử lí nước thải đạt chuẩn: tuân thủ pháp luật về môi trường (pháp lí); tài trợ học bổng cho học sinh nghèo: nhân văn."
+  },
+  {
+   "qNum": 5,
+   "q": "Khi thu nhập của gia đình giảm, gia đình nên làm gì?",
+   "options": [
+    "Cắt giảm chi tiêu không thiết yếu, ưu tiên chi thiết yếu",
+    "Vay nợ để giữ nguyên mức chi tiêu như trước đây",
+    "Ngừng tiết kiệm và chi tiêu thoải mái như bình thường",
+    "Cắt giảm chi tiêu thiết yếu để giữ nguyên khoản tiết kiệm"
+   ],
+   "answer": 0,
+   "exp": "Khi thu nhập giảm cần điều chỉnh kế hoạch: bảo đảm chi thiết yếu, cắt giảm chi không thiết yếu. Không nên vay nợ, ngừng tiết kiệm hoàn toàn hay cắt chi thiết yếu."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Anh An mở một tiệm cắt tóc với số vốn đầu tư ban đầu là 750 triệu đồng và tổng chi phí hằng tháng là 65 triệu đồng. Anh An dự kiến hoàn vốn đầu tư ban đầu sau 10 tháng. Hỏi anh An cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "140 triệu đồng/tháng",
+   "value": 140,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 750 : 10 = 75 triệu đồng; doanh thu = 65 + 75 = 140 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Chị Bích mở một quán chè với số vốn đầu tư ban đầu là 350 triệu đồng. Mỗi tháng, quán đạt doanh thu 85 triệu đồng và tổng chi phí là 35 triệu đồng. Hỏi chị Bích hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "7 tháng",
+   "value": 7,
+   "exp": "Lợi nhuận mỗi tháng = 85 − 35 = 50 triệu đồng; thời gian hoàn vốn = 350 : 50 = 7 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Anh Cường mở một cửa hàng rau sạch với số vốn đầu tư ban đầu là 240 triệu đồng và dự kiến hoàn vốn đầu tư ban đầu sau 4 tháng. Mỗi tháng, cửa hàng đạt doanh thu 90 triệu đồng. Hỏi tổng chi phí hằng tháng của cửa hàng tối đa là bao nhiêu để anh Cường hoàn vốn đúng như dự kiến?",
+   "display": "30 triệu đồng/tháng",
+   "value": 30,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 240 : 4 = 60 triệu đồng; chi phí tối đa = 90 − 60 = 30 triệu đồng/tháng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình ông Đạt có thu nhập 46 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình ông Đạt dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "13,8 triệu đồng",
+   "value": 13.8,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 46 × 30% = 13,8 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Nhung có thu nhập 60 triệu đồng/tháng. Mỗi tháng, gia đình dành 15 triệu đồng để tiết kiệm và 9 triệu đồng cho chi tiêu cá nhân. Hỏi chi tiêu thiết yếu của gia đình tối đa là bao nhiêu?",
+   "display": "36 triệu đồng",
+   "value": 36,
+   "exp": "Chi tiêu thiết yếu tối đa = 60 − 15 − 9 = 36 triệu đồng."
+  }
+ ],
+ "128": [
+  {
+   "qNum": 1,
+   "q": "Mục tiêu kinh doanh dài hạn thường có thời gian là bao lâu?",
+   "options": [
+    "1 tháng – 1 năm",
+    "2 – 5 năm",
+    "5 năm trở lên",
+    "Dưới 1 tháng"
+   ],
+   "answer": 2,
+   "exp": "Mục tiêu ngắn hạn: dưới 1 năm; trung hạn: từ 1 đến 5 năm; dài hạn: từ 5 năm trở lên."
+  },
+  {
+   "qNum": 2,
+   "q": "Doanh nghiệp thực hiện trách nhiệm xã hội về đạo đức trong trường hợp nào sau đây?",
+   "options": [
+    "Nộp thuế đầy đủ, đúng hạn cho ngân sách nhà nước",
+    "Tự nguyện tài trợ học bổng cho học sinh nghèo",
+    "Sản xuất hàng hóa đảm bảo chất lượng, an toàn cho người tiêu dùng",
+    "Đối xử công bằng, trung thực với người lao động và đối tác"
+   ],
+   "answer": 3,
+   "exp": "Đối xử công bằng, trung thực với người lao động và đối tác là chuẩn mực đạo đức kinh doanh. Nộp thuế là pháp lí; tài trợ học bổng là nhân văn; sản xuất hàng chất lượng là kinh tế."
+  },
+  {
+   "qNum": 3,
+   "q": "Công ty S sản xuất bánh kẹo, sử dụng nguyên liệu rõ nguồn gốc, đảm bảo vệ sinh an toàn thực phẩm, trả lương đúng hạn, đóng bảo hiểm đầy đủ cho người lao động. Công ty S đã thực hiện tốt những hình thức trách nhiệm xã hội nào sau đây?",
+   "options": [
+    "Kinh tế và pháp lí",
+    "Kinh tế và nhân văn",
+    "Pháp lí và đạo đức",
+    "Đạo đức và nhân văn"
+   ],
+   "answer": 0,
+   "exp": "Sản xuất bánh kẹo an toàn, rõ nguồn gốc: kinh tế; trả lương đúng hạn, đóng bảo hiểm đầy đủ cho người lao động: pháp lí. Chưa có hoạt động vì cộng đồng nên chưa có trách nhiệm nhân văn."
+  },
+  {
+   "qNum": 4,
+   "q": "Trách nhiệm xã hội của doanh nghiệp là gì?",
+   "options": [
+    "Sự cam kết đóng góp vào sự phát triển bền vững của xã hội",
+    "Nghĩa vụ nộp thuế đầy đủ, đúng hạn cho ngân sách nhà nước",
+    "Hoạt động quảng cáo, tiếp thị sản phẩm của doanh nghiệp",
+    "Việc chia lợi nhuận cho các cổ đông của doanh nghiệp"
+   ],
+   "answer": 0,
+   "exp": "Trách nhiệm xã hội của doanh nghiệp là cam kết đóng góp vào sự phát triển bền vững của xã hội thông qua toàn bộ trách nhiệm bắt buộc và tự nguyện. Nộp thuế chỉ là một phần (pháp lí)."
+  },
+  {
+   "qNum": 5,
+   "q": "Theo quy tắc 50:30:20, tỉ lệ thu nhập dành cho chi tiêu cá nhân là bao nhiêu?",
+   "options": [
+    "50%",
+    "20%",
+    "30%",
+    "10%"
+   ],
+   "answer": 1,
+   "exp": "Quy tắc 50:30:20: 50% chi tiêu thiết yếu, 30% các mục tiêu tài chính, 20% chi tiêu cá nhân."
+  },
+  {
+   "qNum": 6,
+   "type": "short",
+   "q": "Chị Linh mở một quán phở với số vốn đầu tư ban đầu là 700 triệu đồng và tổng chi phí hằng tháng là 50 triệu đồng. Chị Linh dự kiến hoàn vốn đầu tư ban đầu sau 10 tháng. Hỏi chị Linh cần đạt doanh thu trung bình mỗi tháng là bao nhiêu?",
+   "display": "120 triệu đồng/tháng",
+   "value": 120,
+   "exp": "Lợi nhuận cần đạt mỗi tháng = 700 : 10 = 70 triệu đồng; doanh thu = 50 + 70 = 120 triệu đồng/tháng."
+  },
+  {
+   "qNum": 7,
+   "type": "short",
+   "q": "Anh Hưng mở một cửa hàng đồ gia dụng với số vốn đầu tư ban đầu là 330 triệu đồng. Mỗi tháng, cửa hàng đạt doanh thu 95 triệu đồng và tổng chi phí là 40 triệu đồng. Hỏi anh Hưng hoàn vốn đầu tư ban đầu sau bao nhiêu tháng?",
+   "display": "6 tháng",
+   "value": 6,
+   "exp": "Lợi nhuận mỗi tháng = 95 − 40 = 55 triệu đồng; thời gian hoàn vốn = 330 : 55 = 6 tháng."
+  },
+  {
+   "qNum": 8,
+   "type": "short",
+   "q": "Chị Thùy mở một tiệm nail. Mỗi tháng, tiệm đạt doanh thu 145 triệu đồng và tổng chi phí là 60 triệu đồng. Chị Thùy dự kiến hoàn vốn đầu tư ban đầu sau 6 tháng. Hỏi số vốn đầu tư ban đầu của chị Thùy là bao nhiêu?",
+   "display": "510 triệu đồng",
+   "value": 510,
+   "exp": "Lợi nhuận mỗi tháng = 145 − 60 = 85 triệu đồng; vốn đầu tư ban đầu = 85 × 6 = 510 triệu đồng."
+  },
+  {
+   "qNum": 9,
+   "type": "short",
+   "q": "Gia đình anh Khoa có thu nhập 64 triệu đồng/tháng và áp dụng quy tắc 50:30:20 để quản lí thu, chi. Hỏi mỗi tháng gia đình anh Khoa dành bao nhiêu tiền cho các mục tiêu tài chính như tiết kiệm và quỹ dự phòng?",
+   "display": "19,2 triệu đồng",
+   "value": 19.2,
+   "exp": "Các mục tiêu tài chính chiếm 30% thu nhập: 64 × 30% = 19,2 triệu đồng."
+  },
+  {
+   "qNum": 10,
+   "type": "short",
+   "q": "Gia đình chị Vân có thu nhập 55 triệu đồng/tháng và dành 20% thu nhập để tiết kiệm. Hỏi gia đình chị Vân cần bao nhiêu tháng để tiết kiệm được 165 triệu đồng?",
+   "display": "15 tháng",
+   "value": 15,
+   "exp": "Tiết kiệm mỗi tháng = 55 × 20% = 11 triệu đồng; thời gian = 165 : 11 = 15 tháng."
+  }
+ ]
+};
+
+    const EXAM_BANK_HK1 = [
   {
     "qNum": 1,
     "q": "Theo số liệu thống kê, tuổi thọ trung bình của người Việt Nam là 74,5 tuổi, tỉ lệ người dân biết chữ đạt 95,8% và thu nhập bình quân đầu người đạt 4.700 USD. Các số liệu trên là căn cứ để tính chỉ tiêu nào sau đây?",
@@ -4504,6 +5330,11 @@ const EXAM_BANK_BAI7 = [
       optHk1.innerText = '🎓 Đề Ôn tập Học kì I (Bài 1 - Bài 7)';
       if (currentActiveLessonId === 'hk1') optHk1.selected = true;
       selectEl.appendChild(optHk1);
+      const optKttx3 = document.createElement('option');
+      optKttx3.value = 'kttx3';
+      optKttx3.innerText = '📝 Kiểm tra thường xuyên 3 (KTTX 3 - Bài 5-7)';
+      if (currentActiveLessonId === 'kttx3') optKttx3.selected = true;
+      selectEl.appendChild(optKttx3);
 
         const optKttx1 = document.createElement('option');
         optKttx1.value = 'kttx1';
@@ -4531,6 +5362,10 @@ const EXAM_BANK_BAI7 = [
     function getLessonOfSubmission(sub) {
       const code = (sub.subCode || '').toUpperCase();
       const lesson = (sub.lesson || '').toUpperCase();
+
+      if (code.includes('-KTTX3-') || lesson.includes('KTTX 3')) {
+        return 'kttx3';
+      }
 
       if (code.includes('-HK1-') || lesson.includes('ÔN TẬP HỌC KÌ I')) {
         return 'hk1';
@@ -4623,7 +5458,7 @@ const EXAM_BANK_BAI7 = [
         if (subLessons) subLessons.classList.add('hidden');
         currentMainViewTab = 'gradebook';
         // Mặc định chọn đề kiểm tra
-        if (currentActiveLessonId !== 'ktpl' && currentActiveLessonId !== 'hk1' && currentActiveLessonId !== 'kttx1' && currentActiveLessonId !== 'kttx2') {
+        if (currentActiveLessonId !== 'ktpl' && currentActiveLessonId !== 'hk1' && currentActiveLessonId !== 'kttx3' && currentActiveLessonId !== 'kttx1' && currentActiveLessonId !== 'kttx2') {
           currentActiveLessonId = 'ktpl';
         }
       } else if (tab === 'lessons') {
@@ -4650,7 +5485,7 @@ const EXAM_BANK_BAI7 = [
     }
 
     function switchLesson(lessonId) {
-      currentActiveLessonId = (lessonId === 'kttx2' || lessonId === 'kttx1' || lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'ALL') ? lessonId : (parseInt(lessonId, 10) || lessonId);
+      currentActiveLessonId = (lessonId === 'kttx2' || lessonId === 'kttx1' || lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'kttx3' || lessonId === 'ALL') ? lessonId : (parseInt(lessonId, 10) || lessonId);
       
       // Khi chọn một bài/đề thi cụ thể, tự động chuyển sang chế độ Sổ Điểm Chi Tiết (vnEdu)
       // Khi chọn 'ALL' (Tổng hợp), chuyển sang Bảng Ma Trận
@@ -4690,7 +5525,7 @@ const EXAM_BANK_BAI7 = [
 
       
       // Đồng bộ trạng thái giao diện nút chọn đề / bài
-      const isExamLesson = (lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'kttx1' || lessonId === 'kttx2');
+      const isExamLesson = (lessonId === 'ktpl' || lessonId === 'hk1' || lessonId === 'kttx3' || lessonId === 'kttx1' || lessonId === 'kttx2');
       if (isExamLesson && currentCategoryTab === 'lessons') {
         currentCategoryTab = 'exams';
       } else if (!isExamLesson && lessonId !== 'ALL' && currentCategoryTab === 'exams') {
@@ -4700,6 +5535,7 @@ const EXAM_BANK_BAI7 = [
       const btnKtpl = document.getElementById('btn-quick-ktpl');
       const btnKttx1 = document.getElementById('btn-quick-kttx1');
       const btnHk1 = document.getElementById('btn-quick-hk1');
+      const btnKttx3 = document.getElementById('btn-quick-kttx3');
       const btnKttx2 = document.getElementById('btn-quick-kttx2');
       const btnB1 = document.getElementById('btn-quick-b1');
       const btnB2 = document.getElementById('btn-quick-b2');
@@ -4718,6 +5554,7 @@ const EXAM_BANK_BAI7 = [
       if (btnKtpl) btnKtpl.className = (currentActiveLessonId === 'ktpl') ? activeBtnExam : inactiveBtnExam;
       if (btnKttx1) btnKttx1.className = (currentActiveLessonId === 'kttx1') ? activeBtnExam : inactiveBtnExam;
       if (btnHk1) btnHk1.className = (currentActiveLessonId === 'hk1') ? activeBtnExam : inactiveBtnExam;
+      if (btnKttx3) btnKttx3.className = (currentActiveLessonId === 'kttx3') ? activeBtnExam : inactiveBtnExam;
       if (btnKttx2) btnKttx2.className = (currentActiveLessonId === 'kttx2') ? activeBtnExam : inactiveBtnExam;
 
       if (btnB1) btnB1.className = (currentActiveLessonId === 1) ? activeBtnLesson : inactiveBtnLesson;
@@ -4784,6 +5621,8 @@ const EXAM_BANK_BAI7 = [
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/kttx2.html`;
         } else if (currentActiveLessonId === 'kttx1') {
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/kttx1.html`;
+        } else if (currentActiveLessonId === 'kttx3') {
+          displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/kttx3.html`;
         } else if (currentActiveLessonId === 'hk1') {
           displayLink.innerText = `https://kieuthi14-hub.github.io/ktpl12-quiz/hk1.html`;
         } else if (currentActiveLessonId === 'ktpl') {
@@ -4807,7 +5646,7 @@ const EXAM_BANK_BAI7 = [
 
     function onMasterLessonChange(val) {
       if (val === 'ALL') switchLesson('ALL');
-      else if (val === 'kttx2' || val === 'kttx1' || val === 'ktpl' || val === 'hk1') switchLesson(val);
+      else if (val === 'kttx2' || val === 'kttx1' || val === 'ktpl' || val === 'hk1' || val === 'kttx3') switchLesson(val);
       else switchLesson(parseInt(val, 10));
     }
 
@@ -5143,8 +5982,8 @@ const EXAM_BANK_BAI7 = [
       allRawSubmissions = list;
 
       // Cập nhật số bài nộp cho 2 Tab chính
-      const totalExamsSubmissions = allRawSubmissions.filter(s => s.lessonId === 'ktpl' || s.lessonId === 'hk1' || s.lessonId === 'kttx1' || s.lessonId === 'kttx2').length;
-      const totalLessonsSubmissions = allRawSubmissions.filter(s => typeof s.lessonId === 'number' || (!isNaN(parseInt(s.lessonId, 10)) && s.lessonId !== 'ktpl' && s.lessonId !== 'hk1' && s.lessonId !== 'kttx1' && s.lessonId !== 'kttx2')).length;
+      const totalExamsSubmissions = allRawSubmissions.filter(s => s.lessonId === 'ktpl' || s.lessonId === 'hk1' || s.lessonId === 'kttx3' || s.lessonId === 'kttx1' || s.lessonId === 'kttx2').length;
+      const totalLessonsSubmissions = allRawSubmissions.filter(s => typeof s.lessonId === 'number' || (!isNaN(parseInt(s.lessonId, 10)) && s.lessonId !== 'ktpl' && s.lessonId !== 'hk1' && s.lessonId !== 'kttx3' && s.lessonId !== 'kttx1' && s.lessonId !== 'kttx2')).length;
       
       const badgeTabExams = document.getElementById('badge-tab-exams-count');
       const badgeTabLessons = document.getElementById('badge-tab-lessons-count');
@@ -5163,6 +6002,7 @@ const EXAM_BANK_BAI7 = [
       const kttx2Count = allRawSubmissions.filter(s => s.lessonId === 'kttx2').length;
       const kttx1Count = allRawSubmissions.filter(s => s.lessonId === 'kttx1').length;
       const hk1Count = allRawSubmissions.filter(s => s.lessonId === 'hk1').length;
+      const kttx3Count = allRawSubmissions.filter(s => s.lessonId === 'kttx3').length;
       const badgeB1 = document.getElementById('badge-count-b1');
       const badgeB2 = document.getElementById('badge-count-b2');
       const badgeB3 = document.getElementById('badge-count-b3');
@@ -5173,6 +6013,7 @@ const EXAM_BANK_BAI7 = [
       const badgeKttx2 = document.getElementById('badge-count-kttx2');
       const badgeKttx1 = document.getElementById('badge-count-kttx1');
       const badgeHk1 = document.getElementById('badge-count-hk1');
+      const badgeKttx3 = document.getElementById('badge-count-kttx3');
       if (badgeB1) badgeB1.innerText = `${b1Count} bài`;
       if (badgeB2) badgeB2.innerText = `${b2Count} bài`;
       if (badgeB3) badgeB3.innerText = `${b3Count} bài`;
@@ -5183,6 +6024,7 @@ const EXAM_BANK_BAI7 = [
       if (badgeKttx2) badgeKttx2.innerText = `${kttx2Count} bài`;
       if (badgeKttx1) badgeKttx1.innerText = `${kttx1Count} bài`;
       if (badgeHk1) badgeHk1.innerText = `${hk1Count} bài`;
+      if (badgeKttx3) badgeKttx3.innerText = `${kttx3Count} bài`;
 
       const liveStatus = document.getElementById('live-status-text');
       if (liveStatus) {
@@ -5260,6 +6102,7 @@ const EXAM_BANK_BAI7 = [
           if (currentActiveLessonId === 'kttx2') return s.lessonId === 'kttx2';
           if (currentActiveLessonId === 'kttx1') return s.lessonId === 'kttx1';
           if (currentActiveLessonId === 'hk1') return s.lessonId === 'hk1';
+          if (currentActiveLessonId === 'kttx3') return s.lessonId === 'kttx3';
           return s.lessonId === parseInt(currentActiveLessonId, 10);
         });
       }
@@ -5696,7 +6539,7 @@ const EXAM_BANK_BAI7 = [
     function parseWrongItems(wrongText) {
       const list = [];
       if (!wrongText || !wrongText.includes('Sai:')) return list;
-      const raw = wrongText.replace(/^Sai:\s*/i, '');
+      const raw = wrongText.replace(/^.*Sai:\s*/i, '').replace(/\s*•.*$/, '');
       const tokens = raw.split(/,\s*(?=C\d+)/);
       tokens.forEach(tok => {
         tok = tok.trim();
@@ -5722,8 +6565,8 @@ const EXAM_BANK_BAI7 = [
       if (!modal || !bodyEl) return;
       if (copyBtn) copyBtn.innerText = 'Sao chép câu sai & lời giải';
 
-      let bank = (lessonKey === 'hk1') ? EXAM_BANK_HK1 : (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
-      let lessonTitle = (lessonKey === 'hk1') ? 'Đề Ôn Tập Học Kì I (Bài 1 - Bài 7)' : (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
+      let bank = (lessonKey === 'kttx3') ? (EXAM_BANKS_KTTX3[((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121'] || EXAM_BANKS_KTTX3['121']) : (lessonKey === 'hk1') ? EXAM_BANK_HK1 : (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
+      let lessonTitle = (lessonKey === 'kttx3') ? ('Kiểm tra thường xuyên 3 (KTTX 3) - Mã đề ' + (((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121')) : (lessonKey === 'hk1') ? 'Đề Ôn Tập Học Kì I (Bài 1 - Bài 7)' : (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
 
       if (nameEl) nameEl.innerText = studentName;
       if (metaEl) metaEl.innerText = 'Lớp: ' + className + ' • ' + lessonTitle + ' • ' + (wrongText || 'Chi tiết');
@@ -5747,6 +6590,16 @@ const EXAM_BANK_BAI7 = [
         const q = bank[qIndex];
         if (!q) {
           html += '<div class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm text-xs"><span class="font-bold text-rose-700">❌ Câu ' + w.qNum + ':</span> Không tìm thấy nội dung trong ngân hàng câu hỏi.</div>';
+          return;
+        }
+
+        if (q.type === 'short') {
+          html += '<div class="p-4 rounded-2xl bg-white border-2 border-rose-200 shadow-sm space-y-2.5">' +
+            '<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-black text-xs">❌ Câu ' + w.qNum + ' (Trả lời ngắn)</span></div>' +
+            '<p class="font-bold text-slate-800 text-sm leading-relaxed">' + q.q + '</p>' +
+            '<div class="p-2.5 rounded-xl text-xs bg-emerald-50 border-2 border-emerald-400 text-emerald-900 font-bold">Đáp án đúng: ' + q.display + '</div>' +
+            '<div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-slate-700 leading-relaxed"><b class="text-amber-800">💡 Lời giải:</b> ' + (q.exp || '') + '</div>' +
+            '</div>';
           return;
         }
 
@@ -5834,7 +6687,11 @@ const EXAM_BANK_BAI7 = [
         const q = bank[qIndex];
         if (!q) return;
 
-        if (q.type !== 'true_false') {
+        if (q.type === 'short') {
+          text += '❌ CÂU ' + w.qNum + ' (Trả lời ngắn): ' + q.q + '\n' +
+            '✓ Đáp án đúng: ' + q.display + '\n' +
+            '💡 Lời giải: ' + q.exp + '\n\n';
+        } else if (q.type !== 'true_false') {
           const optLetter = ['A', 'B', 'C', 'D'][q.answer];
           text += '❌ CÂU ' + w.qNum + ': ' + q.q + '\n' +
             '✓ Đáp án đúng: ' + optLetter + '. ' + q.options[q.answer] + '\n' +
@@ -5897,7 +6754,7 @@ const EXAM_BANK_BAI7 = [
 
       if (countEl) countEl.innerText = totalStudentsWithWrongData + ' HS có câu sai';
 
-      const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1') ? currentActiveLessonId : 'kttx1';
+      const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1' || currentActiveLessonId === 'kttx3') ? currentActiveLessonId : 'kttx1';
 
       listEl.innerHTML = sortedQuestions.slice(0, 8).map(([code, cnt]) => {
         let badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
@@ -6288,14 +7145,14 @@ const EXAM_BANK_BAI7 = [
           tr.innerHTML = `
             <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold">${item.stt}</td>
             <td class="py-2.5 px-2 text-center font-mono text-[11px] text-slate-500">${item.studentId || '-'}</td>
-            <td class="py-2.5 px-3 font-semibold ${item.isDone ? 'text-slate-800 hover:text-indigo-700 cursor-pointer' : 'text-slate-600'}" onclick="openStudentHistoryModal('${safeItemName}', '${safeItemClass}')">${item.name} ${assignBtn}</td>
+            <td class="py-2.5 px-3 font-semibold ${item.isDone ? 'text-slate-800 hover:text-indigo-700 cursor-pointer' : 'text-slate-600'}" onclick="openStudentHistoryModal('${safeItemName}', '${safeItemClass}')">${item.name} ${assignBtn}${(currentActiveLessonId === 'kttx3' && Number(item.stt) > 0) ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded font-black">Mã ${121 + ((Number(item.stt) - 1) % 8)}</span>` : ''}</td>
             <td class="py-2.5 px-2 text-center"><span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[11px]">${item.className}</span></td>
             <td class="py-2.5 px-2 text-center">${statusBadge}</td>
             <td class="py-2.5 px-2 text-center">${scoreBadge}</td>
             ${(() => {
               if (!item.isDone) return '<td class="py-2.5 px-2 text-center text-slate-400 font-mono">-</td>';
               const parsed = parseCorrectInfo(item.correctCount);
-              const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1') ? currentActiveLessonId : (item.lessonId || 'kttx1');
+              const curLessonKey = (currentActiveLessonId === 'kttx2' || currentActiveLessonId === 'kttx1' || currentActiveLessonId === 'hk1' || currentActiveLessonId === 'kttx3') ? currentActiveLessonId : (item.lessonId || 'kttx1');
               let btnHtml = '';
               if (parsed.wrongList && parsed.wrongList.length > 0) {
                 const safeWrongAttr = encodeURIComponent(parsed.wrongText);
@@ -6362,6 +7219,7 @@ const EXAM_BANK_BAI7 = [
           if (currentActiveLessonId === 'kttx2') return s.lessonId === 'kttx2';
           if (currentActiveLessonId === 'kttx1') return s.lessonId === 'kttx1';
           if (currentActiveLessonId === 'hk1') return s.lessonId === 'hk1';
+          if (currentActiveLessonId === 'kttx3') return s.lessonId === 'kttx3';
           return s.lessonId === parseInt(currentActiveLessonId, 10);
         });
       }
@@ -6598,7 +7456,9 @@ const EXAM_BANK_BAI7 = [
       const dateStr = `${now.getDate()}_${now.getMonth()+1}_${now.getFullYear()}`;
 
       let lessonTitle = 'TẤT CẢ BÀI HỌC';
-      if (currentActiveLessonId === 'hk1') {
+      if (currentActiveLessonId === 'kttx3') {
+        lessonTitle = 'KIỂM TRA THƯỜNG XUYÊN 3 (KTTX 3 - BÀI 5 ĐẾN 7)';
+      } else if (currentActiveLessonId === 'hk1') {
         lessonTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
       } else if (currentActiveLessonId === 'ktpl') {
         lessonTitle = 'ĐỀ ÔN TẬP GIỮA HỌC KỲ I - MÔN KTPL';
@@ -6668,7 +7528,10 @@ const EXAM_BANK_BAI7 = [
       let lessonFileLabel = 'TatCaBai';
       let lessonHeaderTitle = 'TẤT CẢ BÀI HỌC';
 
-      if (currentActiveLessonId === 'hk1') {
+      if (currentActiveLessonId === 'kttx3') {
+        lessonFileLabel = 'KTTX3';
+        lessonHeaderTitle = 'KIỂM TRA THƯỜNG XUYÊN 3 (KTTX 3 - BÀI 5 ĐẾN 7)';
+      } else if (currentActiveLessonId === 'hk1') {
         lessonFileLabel = 'OnTap_HocKi1';
         lessonHeaderTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
       } else if (currentActiveLessonId === 'ktpl') {
@@ -6819,7 +7682,10 @@ const EXAM_BANK_BAI7 = [
       let lessonTitle = 'TẤT CẢ BÀI HỌC';
       let lessonUrl = `${baseUrl}index.html`;
 
-      if (currentActiveLessonId === 'hk1') {
+      if (currentActiveLessonId === 'kttx3') {
+        lessonTitle = 'KIỂM TRA THƯỜNG XUYÊN 3 (KTTX 3 - BÀI 5 ĐẾN 7)';
+        lessonUrl = `${baseUrl}kttx3.html`;
+      } else if (currentActiveLessonId === 'hk1') {
         lessonTitle = 'ĐỀ ÔN TẬP HỌC KÌ I (BÀI 1 - BÀI 7)';
         lessonUrl = `${baseUrl}hk1.html`;
       } else if (currentActiveLessonId === 'ktpl') {
