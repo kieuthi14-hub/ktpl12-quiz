@@ -124,7 +124,7 @@
 
       <div class="mt-5 space-y-3 max-w-sm mx-auto">
         <!-- Nút Tra Cứu Bài Làm & Xem Câu Sai Của Chính Mình -->
-        <div class="p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl text-left shadow-sm">
+        <div id="lookup-sub-box" class="hidden p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl text-left shadow-sm">
           <div class="flex items-center gap-1.5 font-black text-amber-950 text-xs sm:text-sm uppercase mb-1">
             <span>🔍</span> <span>Xem lại bài làm &amp; câu sai của em</span>
           </div>
@@ -136,10 +136,18 @@
           </button>
         </div>
 
+        <!-- THÔNG BÁO KHÓA ĐỀ TRƯỚC GIỜ THI -->
+        <div id="exam-lock-banner" class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-center shadow-sm space-y-1.5">
+          <div class="text-2xl leading-none">🔒</div>
+          <div class="text-sm font-black text-rose-700 uppercase tracking-tight">Đề thi đang khóa – Chưa đến giờ làm bài</div>
+          <div class="text-xs text-rose-900 font-semibold">Mở đề lúc: <b class="text-rose-700">10:00 ngày 07/12/2026</b></div>
+          <div id="exam-lock-countdown" class="inline-block mt-1 px-3 py-1 rounded-xl bg-rose-600 text-white font-mono font-bold text-xs shadow-xs">Đang tính thời gian còn lại...</div>
+        </div>
+
         <!-- Nút Bắt đầu làm bài thi mới -->
         <div class="flex flex-col sm:flex-row items-center gap-2">
-          <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 text-xs sm:text-sm flex items-center justify-center gap-1.5">
-            <span>🚀</span> <span>Bắt đầu làm bài kiểm tra (10 câu)</span>
+          <button id="btn-start-quiz" onclick="startQuiz()" disabled class="w-full bg-slate-400 text-white font-black py-3 px-4 rounded-xl shadow-sm cursor-not-allowed text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>🔒</span> <span>Mở đề lúc 10:00 ngày 07/12/2026</span>
           </button>
           
         </div>
@@ -1162,6 +1170,85 @@ function updateMaDeBox() {
     let secondsElapsed = 0;
     const EXAM_DURATION_SECONDS = 15 * 60; // 15 phút = 900 giây
     let examEndTime = 0;
+
+    const EXAM_OPEN_TIME = new Date('2026-12-07T10:00:00+07:00').getTime();
+    let serverTimeOffset = 0;
+    let lockCountdownInterval = null;
+
+    function getTrustedNow() {
+      return Date.now() + serverTimeOffset;
+    }
+
+    function isExamLocked() {
+      return getTrustedNow() < EXAM_OPEN_TIME;
+    }
+
+    function formatLockRemaining(ms) {
+      const totalSecs = Math.max(0, Math.ceil(ms / 1000));
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return days > 0
+        ? `Còn lại: ${days} ngày ${pad(hours)}:${pad(mins)}:${pad(secs)}`
+        : `Còn lại: ${pad(hours)} giờ ${pad(mins)} phút ${pad(secs)} giây`;
+    }
+
+    function updateExamLockUI() {
+      const locked = isExamLocked();
+      const banner = document.getElementById('exam-lock-banner');
+      const countdownEl = document.getElementById('exam-lock-countdown');
+      const startBtn = document.getElementById('btn-start-quiz');
+      const lookupBox = document.getElementById('lookup-sub-box');
+
+      if (locked) {
+        if (banner) banner.classList.remove('hidden');
+        if (countdownEl) countdownEl.innerText = formatLockRemaining(EXAM_OPEN_TIME - getTrustedNow());
+        if (lookupBox) lookupBox.classList.add('hidden');
+        if (startBtn) {
+          startBtn.disabled = true;
+          startBtn.className = 'w-full bg-slate-400 text-white font-black py-3 px-4 rounded-xl shadow-sm cursor-not-allowed text-xs sm:text-sm flex items-center justify-center gap-1.5';
+          startBtn.innerHTML = '<span>🔒</span> <span>Mở đề lúc 10:00 ngày 07/12/2026</span>';
+        }
+      } else {
+        if (banner) banner.classList.add('hidden');
+        if (lookupBox) lookupBox.classList.remove('hidden');
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.className = 'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 text-xs sm:text-sm flex items-center justify-center gap-1.5';
+          startBtn.innerHTML = '<span>🚀</span> <span>Bắt đầu làm bài kiểm tra (10 câu)</span>';
+        }
+        if (lockCountdownInterval) {
+          clearInterval(lockCountdownInterval);
+          lockCountdownInterval = null;
+        }
+      }
+    }
+
+    async function syncServerTimeAndLock() {
+      updateExamLockUI();
+      if (isExamLocked()) {
+        clearInterval(lockCountdownInterval);
+        lockCountdownInterval = setInterval(updateExamLockUI, 1000);
+      }
+      try {
+        const res = await fetch(location.href, { method: 'HEAD', cache: 'no-store' });
+        const dateHeader = res.headers.get('Date');
+        if (dateHeader) {
+          const serverMs = new Date(dateHeader).getTime();
+          if (!isNaN(serverMs)) {
+            serverTimeOffset = serverMs - Date.now();
+            updateExamLockUI();
+            if (isExamLocked() && !lockCountdownInterval) {
+              lockCountdownInterval = setInterval(updateExamLockUI, 1000);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', syncServerTimeAndLock);
     let userAnswersLog = [];
 
     let tabSwitchCount = 0;
@@ -1388,6 +1475,12 @@ function updateMaDeBox() {
     }
 
     function startQuiz() {
+      if (isExamLocked()) {
+        updateExamLockUI();
+        alert('Đề KTTX 3 hiện đang khóa!\nHệ thống sẽ tự động mở đúng 10:00 ngày 07/12/2026.');
+        return;
+      }
+
       const classSelect = document.getElementById('student-class');
       let sClass = classSelect ? classSelect.value.trim() : '';
       if (sClass === 'Khác') {
@@ -2413,6 +2506,11 @@ function updateMaDeBox() {
     }
 
     async function lookupMySubmissionResult() {
+      if (isExamLocked()) {
+        alert('Đề KTTX 3 chưa đến giờ mở (10:00 ngày 07/12/2026).');
+        return;
+      }
+
       const classSelect = document.getElementById('student-class');
       let sClass = classSelect ? classSelect.value.trim() : '';
       if (sClass === 'Khác') {
