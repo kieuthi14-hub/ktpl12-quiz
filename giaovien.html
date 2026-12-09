@@ -7145,7 +7145,11 @@ const EXAM_BANK_BAI7 = [
           tr.innerHTML = `
             <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold">${item.stt}</td>
             <td class="py-2.5 px-2 text-center font-mono text-[11px] text-slate-500">${item.studentId || '-'}</td>
-            <td class="py-2.5 px-3 font-semibold ${item.isDone ? 'text-slate-800 hover:text-indigo-700 cursor-pointer' : 'text-slate-600'}" onclick="openStudentHistoryModal('${safeItemName}', '${safeItemClass}')">${item.name} ${assignBtn}${(currentActiveLessonId === 'kttx3' && Number(item.stt) > 0) ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded font-black">Mã ${121 + ((Number(item.stt) - 1) % 8)}</span>` : ''}</td>
+            <td class="py-2.5 px-3 font-semibold ${item.isDone ? 'text-slate-800 hover:text-indigo-700 cursor-pointer' : 'text-slate-600'}" onclick="openStudentHistoryModal('${safeItemName}', '${safeItemClass}')">${item.name} ${assignBtn}${(() => {
+              if (currentActiveLessonId !== 'kttx3' || !item.isDone) return '';
+              const mMa = (String(item.subCode || '') + ' ' + String(item.correctCount || '') + ' ' + String(item.lesson || '')).match(/M(?:ã đề|ã)?\s*(12[1-8])/i);
+              return mMa ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded font-black">Mã ${mMa[1]}</span>` : '';
+            })()}</td>
             <td class="py-2.5 px-2 text-center"><span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold text-[11px]">${item.className}</span></td>
             <td class="py-2.5 px-2 text-center">${statusBadge}</td>
             <td class="py-2.5 px-2 text-center">${scoreBadge}</td>

@@ -70,12 +70,12 @@
       <h2 class="text-2xl font-black text-slate-800 uppercase tracking-tight">Kiểm Tra Thường Xuyên 3 (KTTX 3)<br><span class="text-base text-indigo-700 font-bold normal-case">Môn Giáo dục kinh tế và pháp luật 12 • 15 phút • GDKT&amp;PL 12</span></h2>
       <div class="mt-2 mb-3 flex flex-wrap items-center justify-center gap-2 text-xs">
         <span class="bg-indigo-100 text-indigo-900 font-black px-3 py-1 rounded-full">📚 KTTX 3 (Bài 5 - Bài 7)</span>
-        <span class="bg-emerald-100 text-emerald-900 font-black px-3 py-1 rounded-full border border-emerald-300">🔑 Mỗi em một mã đề riêng (121 – 128)</span>
+        <span class="bg-emerald-100 text-emerald-900 font-black px-3 py-1 rounded-full border border-emerald-300">🔑 Cấp mã đề theo thứ tự vào làm (121 – 128)</span>
         <a href="kttx2.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1 rounded-full transition shadow-xs flex items-center gap-1">
           <span>👈 KTTX 2</span>
         </a>
       </div>
-      <p class="text-slate-600 text-xs md:text-sm mt-1 mb-5 max-w-lg mx-auto">Đề gồm <b>10 câu</b> (5 câu trắc nghiệm + 5 câu trả lời ngắn), thời gian <b>15 phút</b>. Mỗi em làm <b>đúng mã đề riêng</b> do cô phân theo danh sách lớp. <b>Sau khi nộp bài hệ thống sẽ hiển thị ngay kết quả điểm; đáp án và lời giải chi tiết sẽ mở sau khi cô giáo thông báo.</b></p>
+      <p class="text-slate-600 text-xs md:text-sm mt-1 mb-5 max-w-lg mx-auto">Đề gồm <b>10 câu</b> (5 câu trắc nghiệm + 5 câu trả lời ngắn), thời gian <b>15 phút</b>. Hệ thống tự động <b>cấp mã đề lần lượt theo thứ tự vào làm bài (121 → 128)</b>: em vào trước nhận mã đầu, em vào tiếp theo nhận mã kế tiếp. <b>Sau khi nộp bài hệ thống sẽ hiển thị ngay kết quả điểm; đáp án và lời giải chi tiết sẽ mở sau khi cô giáo thông báo.</b></p>
       
       <div class="space-y-4 max-w-sm mx-auto text-left">
         <div>
@@ -1134,19 +1134,61 @@ const EXAM_MODE = true;
 const SHOW_ANSWERS_AFTER_SUBMIT = false; // Đổi thành true khi cô giáo yêu cầu mở đáp án & lời giải
 let currentCode = '121';
 
-function assignExamCode(sClass, name) {
+function getStudentCodeStorageKey(sClass, name) {
+  return 'kttx3_assigned_' + normText(sClass) + '_' + normText(name);
+}
+
+function isPreviewName(name) {
+  return /tr[aả]i nghi[eệ]m/i.test(String(name || ''));
+}
+
+async function getNextArrivalExamCode(sClass, name) {
   const param = new URLSearchParams(location.search).get('ma');
-  const roster = (typeof CLASS_ROSTERS !== 'undefined' && CLASS_ROSTERS[sClass]) || null;
-  if (roster) {
-    const st = roster.find(s => s.name === name);
-    if (st) return String(121 + ((st.stt - 1) % 8));
-  }
   if (param && KTTX3_BANKS[param]) return param;
-  if (/tr[aả]i nghi[eệ]m/i.test(name)) return '121';
-  let h = 0;
-  const key = normText(String(sClass) + '|' + String(name));
-  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-  return String(121 + (h % 8));
+
+  const isPreview = isPreviewName(name);
+  const stuKey = getStudentCodeStorageKey(sClass, name);
+  if (!isPreview) {
+    try {
+      const existing = localStorage.getItem(stuKey);
+      if (existing && KTTX3_BANKS[existing]) return existing;
+    } catch (e) {}
+  }
+
+  let assigned = null;
+  try {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = controller ? setTimeout(() => controller.abort(), 4000) : null;
+    const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=nextCode&exam=kttx3&_t=${Date.now()}`, controller ? { signal: controller.signal } : {});
+    if (tid) clearTimeout(tid);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.code && KTTX3_BANKS[String(data.code)]) {
+        assigned = String(data.code);
+      }
+    }
+  } catch (e) {}
+
+  if (!assigned) {
+    let seq = 0;
+    try {
+      const savedSeq = localStorage.getItem('kttx3_local_seq');
+      if (savedSeq !== null && !isNaN(parseInt(savedSeq, 10))) {
+        seq = parseInt(savedSeq, 10);
+      } else {
+        seq = isPreview ? 0 : (Math.floor(getTrustedNow() / 1000) % 8);
+      }
+      localStorage.setItem('kttx3_local_seq', String(seq + 1));
+    } catch (e) {
+      seq = Math.floor(getTrustedNow() / 1000) % 8;
+    }
+    assigned = String(121 + (seq % 8));
+  }
+
+  if (!isPreview) {
+    try { localStorage.setItem(stuKey, assigned); } catch (e) {}
+  }
+  return assigned;
 }
 
 function getBank(code) { return KTTX3_BANKS[code] || KTTX3_BANKS['121']; }
@@ -1155,6 +1197,12 @@ function updateMaDeBox() {
   const box = document.getElementById('ma-de-box');
   const v = document.getElementById('ma-de-value');
   if (!box || !v) return;
+  const param = new URLSearchParams(location.search).get('ma');
+  if (param && KTTX3_BANKS[param]) {
+    v.innerText = param;
+    box.classList.remove('hidden');
+    return;
+  }
   const cs = document.getElementById('student-class');
   let c = cs ? cs.value.trim() : '';
   if (c === 'Khác') c = (document.getElementById('student-class-other')?.value || '').trim();
@@ -1163,9 +1211,16 @@ function updateMaDeBox() {
   const name = isManualNameMode
     ? (nc ? nc.value.trim() : '')
     : ((ns && ns.value && ns.value !== '__custom__') ? ns.value.trim() : (nc ? nc.value.trim() : ''));
-  if (!c || !name) { box.classList.add('hidden'); return; }
-  v.innerText = assignExamCode(c, name);
-  box.classList.remove('hidden');
+  if (!c || !name || isPreviewName(name)) { box.classList.add('hidden'); return; }
+  try {
+    const existing = localStorage.getItem(getStudentCodeStorageKey(c, name));
+    if (existing && KTTX3_BANKS[existing]) {
+      v.innerText = existing;
+      box.classList.remove('hidden');
+      return;
+    }
+  } catch (e) {}
+  box.classList.add('hidden');
 }
 
 
@@ -1485,7 +1540,10 @@ function updateMaDeBox() {
       if (timeoutModal) timeoutModal.classList.add('hidden');
     }
 
-    function startQuiz() {
+    let isStartingQuiz = false;
+
+    async function startQuiz() {
+      if (isStartingQuiz) return;
       if (isExamLocked()) {
         updateExamLockUI();
         alert('Đề KTTX 3 hiện đang khóa!\nHệ thống sẽ tự động mở đúng 10:00 ngày 07/12/2026.');
@@ -1522,7 +1580,23 @@ function updateMaDeBox() {
       studentInfo.name = name;
       studentInfo.class = sClass;
 
-      currentCode = assignExamCode(sClass, name);
+      isStartingQuiz = true;
+      const startBtn = document.getElementById('btn-start-quiz');
+      const origStartHtml = startBtn ? startBtn.innerHTML : '';
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.innerHTML = '<span class="animate-spin">⏳</span> <span>Đang cấp mã đề cho em...</span>';
+      }
+
+      try {
+        currentCode = await getNextArrivalExamCode(sClass, name);
+      } finally {
+        isStartingQuiz = false;
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.innerHTML = origStartHtml;
+        }
+      }
       const rawQuestions = getBank(currentCode).map((q, idx) => ({ ...q, qNum: idx + 1 }));
       const mcqList = rawQuestions.filter(q => q.type !== 'short');
       const tfList = rawQuestions.filter(q => q.type === 'short');
@@ -2650,7 +2724,7 @@ function updateMaDeBox() {
 
         // Lấy bài nộp mới nhất
         const latestSub = matches[matches.length - 1];
-        currentCode = assignExamCode(sClass, name);
+        currentCode = '121';
         { const mMa = (String(latestSub.subCode || '') + ' ' + String(latestSub.lesson || '') + ' ' + String(latestSub.correctCount || '')).match(/M(?:ã đề|ã)?\s*(12[1-8])/i); if (mMa) currentCode = mMa[1]; }
         const rawBank = getBank(currentCode).map((q, idx) => ({ ...q, qNum: idx + 1 }));
         userAnswersLog = buildUserAnswersFromLookup(latestSub.correctCount || '', rawBank);
