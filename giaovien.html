@@ -6562,8 +6562,10 @@ const EXAM_BANK_BAI7 = [
         const m = tok.match(/^C(\d+)(?:\(([^)]+)\))?/i);
         if (m) {
           const qNum = parseInt(m[1], 10);
-          const subLabels = m[2] ? m[2].split(',').map(s => s.trim().toLowerCase()) : [];
-          list.push({ qNum, subLabels, raw: tok });
+          const detail = m[2] ? m[2].trim() : '';
+          const isChoiceDetail = /^(chọn:|nhập:|bỏ trống)/i.test(detail);
+          const subLabels = (detail && !isChoiceDetail) ? detail.split(',').map(s => s.trim().toLowerCase()) : [];
+          list.push({ qNum, subLabels, detail, raw: isChoiceDetail ? ('C' + qNum) : tok });
         }
       });
       return list;
@@ -6610,9 +6612,16 @@ const EXAM_BANK_BAI7 = [
         }
 
         if (q.type === 'short') {
+          let hsAnsHtml = '';
+          if (w.detail && /^nhập:/i.test(w.detail)) {
+            hsAnsHtml = '<div class="p-2.5 rounded-xl text-xs bg-rose-50 border border-rose-300 text-rose-900 font-semibold">Học sinh trả lời: <b>' + w.detail.replace(/^nhập:/i, '').trim() + '</b></div>';
+          } else if (w.detail && /^bỏ trống$/i.test(w.detail)) {
+            hsAnsHtml = '<div class="p-2.5 rounded-xl text-xs bg-rose-50 border border-rose-300 text-rose-900 font-semibold">Học sinh trả lời: <b>(Chưa trả lời)</b></div>';
+          }
           html += '<div class="p-4 rounded-2xl bg-white border-2 border-rose-200 shadow-sm space-y-2.5">' +
             '<div class="flex items-center justify-between"><span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-black text-xs">❌ Câu ' + w.qNum + ' (Trả lời ngắn)</span></div>' +
             '<p class="font-bold text-slate-800 text-sm leading-relaxed">' + q.q + '</p>' +
+            hsAnsHtml +
             '<div class="p-2.5 rounded-xl text-xs bg-emerald-50 border-2 border-emerald-400 text-emerald-900 font-bold">Đáp án đúng: ' + q.display + '</div>' +
             '<div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-slate-700 leading-relaxed"><b class="text-amber-800">💡 Lời giải:</b> ' + (q.exp || '') + '</div>' +
             '</div>';
@@ -6621,13 +6630,20 @@ const EXAM_BANK_BAI7 = [
 
         if (q.type !== 'true_false') {
           let optsHtml = '';
+          const cm = (w.detail || '').match(/^chọn:([A-D])$/i);
+          const chosenIdx = cm ? 'ABCD'.indexOf(cm[1].toUpperCase()) : -1;
           (q.options || []).forEach((opt, optIdx) => {
             const isCorrect = (optIdx === q.answer);
+            const isChosenWrong = (optIdx === chosenIdx && !isCorrect);
             const optLetter = ['A', 'B', 'C', 'D'][optIdx];
-            optsHtml += '<div class="p-2.5 rounded-xl text-xs flex items-start gap-2 ' + (isCorrect ? 'bg-emerald-50 border-2 border-emerald-400 text-emerald-900 font-bold' : 'bg-slate-50 border border-slate-200 text-slate-600') + '">' +
+            const optStyle = isCorrect
+              ? 'bg-emerald-50 border-2 border-emerald-400 text-emerald-900 font-bold'
+              : (isChosenWrong ? 'bg-rose-50 border-2 border-rose-400 text-rose-900 font-semibold line-through' : 'bg-slate-50 border border-slate-200 text-slate-600');
+            optsHtml += '<div class="p-2.5 rounded-xl text-xs flex items-start gap-2 ' + optStyle + '">' +
               '<span class="font-mono font-bold">' + optLetter + '.</span>' +
               '<span class="flex-grow">' + opt + '</span>' +
               (isCorrect ? '<span class="shrink-0 bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded font-black">✓ ĐÁP ÁN ĐÚNG</span>' : '') +
+              (isChosenWrong ? '<span class="shrink-0 bg-rose-600 text-white text-[10px] px-1.5 py-0.5 rounded font-black">✗ HS ĐÃ CHỌN</span>' : '') +
             '</div>';
           });
 
