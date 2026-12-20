@@ -66,12 +66,18 @@
     <!-- 1. MÀN HÌNH BẮT ĐẦU -->
     <div id="start-screen" class="glass-card w-full p-6 md:p-8 rounded-3xl shadow-xl border border-indigo-100 text-center">
       <div class="w-16 h-16 bg-rose-100 text-rose-700 rounded-2xl flex items-center justify-center mx-auto text-3xl mb-3 shadow-inner">📝</div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs rounded-full font-semibold mb-3">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-        <span>Hệ thống nộp bài trực tuyến: ĐÃ SẴN SÀNG ✅</span>
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs rounded-full font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Hệ thống nộp bài trực tuyến: ĐÃ SẴN SÀNG ✅</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 border border-amber-300 text-amber-900 text-xs rounded-full font-bold">
+          <span>🔑</span>
+          <span>Cấp mã đề tự động theo thứ tự vào làm (8 mã: 121 – 128)</span>
+        </div>
       </div>
       <h2 class="text-2xl font-black text-slate-800">KIỂM TRA THƯỜNG XUYÊN 4 (KTTX 4)<br><span class="text-base md:text-lg text-indigo-700 font-bold uppercase tracking-wide">ĐỀ ÔN TẬP 2 CUỐI HỌC KÌ I – GDKTPL 12</span></h2>
-      <p class="text-slate-500 text-sm mt-1.5 mb-5">Thời gian làm bài: <b>45 phút</b> (đồng hồ đếm ngược, hết giờ tự động thu bài).<br>Cấu trúc chuẩn: <b>24 câu trắc nghiệm nhiều phương án (6,0 đ) + 4 câu trắc nghiệm Đúng/Sai (4,0 đ)</b>.<br>Thang điểm 10 chuẩn Bộ GD&amp;ĐT. Điểm số tự động lưu về sổ điểm của cô giáo.</p>
+      <p class="text-slate-500 text-sm mt-1.5 mb-5">Thời gian làm bài: <b>45 phút</b> (đồng hồ đếm ngược, hết giờ tự động thu bài).<br>Cấu trúc chuẩn: <b>24 câu trắc nghiệm nhiều phương án (6,0 đ) + 4 câu trắc nghiệm Đúng/Sai (4,0 đ)</b>.<br>Hệ thống tự động <b>cấp mã đề lần lượt theo thứ tự vào làm bài (121 → 128)</b> — mỗi học sinh quét mã sẽ nhận một mã đề trộn riêng biệt.</p>
       
       <div class="space-y-4 max-w-sm mx-auto text-left">
         <div>
@@ -83,7 +89,7 @@
             <option value="12A9">Lớp 12A9 (44 học sinh)</option>
             <option value="Khác">Lớp khác...</option>
           </select>
-          <input type="text" id="student-class-other" placeholder="Nhập tên lớp của em..." class="hidden mt-2 w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white">
+          <input type="text" id="student-class-other" oninput="updateMaDeBox()" placeholder="Nhập tên lớp của em..." class="hidden mt-2 w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white">
         </div>
 
         <div>
@@ -96,13 +102,13 @@
           <select id="student-name-select" onchange="onStudentNameChange()" class="w-full px-4 py-3 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white font-semibold text-slate-800 transition">
             <option value="">-- Vui lòng chọn lớp ở trên trước --</option>
           </select>
-          <input type="text" id="student-name-custom" placeholder="Nhập đầy đủ Họ và tên của em..." class="hidden mt-2 w-full px-4 py-3 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white font-semibold text-slate-800 transition">
+          <input type="text" id="student-name-custom" oninput="updateMaDeBox()" placeholder="Nhập đầy đủ Họ và tên của em..." class="hidden mt-2 w-full px-4 py-3 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white font-semibold text-slate-800 transition">
           <div id="class-hint" class="text-[11px] text-slate-500 mt-1.5 leading-snug">💡 Em chọn lớp trước, hệ thống sẽ hiện danh sách họ tên chuẩn để chọn nhanh không bị nhầm lẫn.</div>
         </div>
 
-        <div class="flex items-center gap-2 pt-1 text-xs text-slate-600">
-          <input type="checkbox" id="shuffle-options-check" checked class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
-          <label for="shuffle-options-check">Trộn ngẫu nhiên thứ tự các đáp án A, B, C, D</label>
+        <div id="ma-de-box" class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold flex items-center justify-between gap-2">
+          <span>🔑 Mã đề của em:</span>
+          <span id="ma-de-value" class="px-2.5 py-0.5 rounded-lg bg-amber-200 text-amber-950 font-mono text-[11px]">Cấp tự động khi bấm Bắt đầu (121 – 128)</span>
         </div>
       </div>
 
@@ -127,7 +133,7 @@
         </button>
       </div>
 
-      <button onclick="startQuiz()" class="mt-4 w-full max-w-sm bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 px-6 rounded-2xl shadow-lg transition transform active:scale-[0.98] text-base flex items-center justify-center gap-2 mx-auto">
+      <button id="btn-start-quiz" onclick="startQuiz()" class="mt-4 w-full max-w-sm bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 px-6 rounded-2xl shadow-lg transition transform active:scale-[0.98] text-base flex items-center justify-center gap-2 mx-auto">
         <span>BẮT ĐẦU LÀM BÀI KTTX 4</span>
         <span>👉</span>
       </button>
@@ -233,11 +239,11 @@
             <span>📐</span> Ghi chú công thức tính toán:
           </div>
           <div class="space-y-1 text-slate-700 font-normal leading-relaxed">
-            <p>• <b>Câu 6:</b> Tiết kiệm/tháng = 360 / 12 = 30 tr (37,5%). Chi thiết yếu = 36 / 80 = 45%. Chi không thiết yếu = 80 – 36 – 30 = 14 tr (17,5%) → Tỉ lệ <b>45:17,5:37,5</b>.</p>
-            <p>• <b>Câu 9:</b> Lợi nhuận cần để hoàn vốn = 900 / 15 = 60 tr/tháng. Doanh thu = 60 + 70 = <b>130 triệu đồng/tháng</b>.</p>
-            <p>• <b>Câu 12:</b> Rút 30 tr với mức tiết kiệm 10 tr/tháng → Chậm hơn dự kiến 30 / 10 = <b>3 tháng</b>.</p>
-            <p>• <b>Câu 22:</b> Tiết kiệm/tháng = 50 – 25 – 10 = <b>15 triệu đồng</b>.</p>
-            <p>• <b>Phần II, Câu 4d:</b> Tiết kiệm/tháng = 252 / 12 = 21 tr. Tỉ lệ = 21 / 70 × 100% = <b>30%</b>.</p>
+            <p>• <b>Bài toán tỉ lệ chi tiêu 80 tr/tháng:</b> Tiết kiệm/tháng = 360 / 12 = 30 tr (37,5%). Chi thiết yếu = 36 / 80 = 45%. Chi không thiết yếu = 80 – 36 – 30 = 14 tr (17,5%) → Tỉ lệ <b>45:17,5:37,5</b>.</p>
+            <p>• <b>Bài toán hoàn vốn quán cà phê 900 tr:</b> Lợi nhuận cần để hoàn vốn = 900 / 15 = 60 tr/tháng. Doanh thu = 60 + 70 = <b>130 triệu đồng/tháng</b>.</p>
+            <p>• <b>Bài toán rút 30 tr sửa nhà:</b> Với mức tiết kiệm 10 tr/tháng → Chậm hơn dự kiến 30 / 10 = <b>3 tháng</b>.</p>
+            <p>• <b>Bài toán tiết kiệm 50 tr/tháng:</b> Tiết kiệm/tháng = 50 – 25 – 10 = <b>15 triệu đồng</b>.</p>
+            <p>• <b>Bài toán tiết kiệm mua ô tô 252 tr:</b> Tiết kiệm/tháng = 252 / 12 = 21 tr. Tỉ lệ = 21 / 70 × 100% = <b>30%</b>.</p>
           </div>
         </div>
       </div>
@@ -311,6 +317,210 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJ3cCSzo0etAzJL4zstCcRtR6jw6Xgr5mhpfiq7lnQcnp66WAMlyhjO38yLQO9_dgq/exec";
 
     const EXAM_DATA = {"title":"ĐỀ ÔN TẬP 2 CUỐI HỌC KÌ I – MÔN GIÁO DỤC KINH TẾ VÀ PHÁP LUẬT 12","codePrefix":"KTTX4","lessonName":"Kiểm tra thường xuyên 4 (KTTX 4 - Ôn tập 2 cuối HK1)","mcq":[{"q":"Một quốc gia có tốc độ tăng GDP cao trong nhiều năm nhưng tỉ lệ hộ nghèo và bất bình đẳng thu nhập vẫn tăng. Nhận định nào sau đây đúng về quốc gia này?","options":["Đã đạt được phát triển kinh tế bền vững, toàn diện.","Tăng trưởng kinh tế chưa gắn với phát triển kinh tế.","Chỉ số phát triển con người chắc chắn tăng cao, ổn định.","Cơ cấu kinh tế đã chuyển dịch theo hướng hiện đại hóa."],"answer":1,"exp":"Tăng trưởng kinh tế chỉ phản ánh sự gia tăng về quy mô sản lượng (GDP, GNI), còn phát triển kinh tế phải gắn liền với chuyển dịch cơ cấu hợp lí và tiến bộ xã hội (giảm nghèo, giảm bất bình đẳng). Vì vậy, GDP tăng cao nhưng nghèo đói và bất bình đẳng vẫn tăng cho thấy tăng trưởng kinh tế chưa gắn với phát triển kinh tế."},{"q":"Chị M đặt mục tiêu sau 7 năm xây dựng chuỗi cửa hàng tiện lợi có mặt tại 5 tỉnh thành. Mục tiêu này thuộc loại mục tiêu kinh doanh nào sau đây?","options":["Mục tiêu ngắn hạn.","Mục tiêu trung hạn.","Mục tiêu dài hạn.","Mục tiêu thường xuyên."],"answer":2,"exp":"Theo thời gian thực hiện trong lập kế hoạch kinh doanh, mục tiêu ngắn hạn thường dưới 1 năm, mục tiêu trung hạn từ 1 đến 5 năm, còn mục tiêu dài hạn thường trên 5 năm. Mục tiêu 7 năm của chị M là mục tiêu dài hạn."},{"passage":"Năm 2025, kim ngạch xuất khẩu của Việt Nam tăng trưởng khá nhưng phần lớn giá trị gia tăng vẫn thuộc về các doanh nghiệp FDI; doanh nghiệp trong nước chủ yếu gia công, lắp ráp với tỉ lệ nội địa hóa thấp và ít tham gia vào khâu thiết kế, phân phối sản phẩm.","q":"Thông tin trên phản ánh thách thức nào sau đây của nền kinh tế Việt Nam trong quá trình hội nhập?","options":["Doanh nghiệp trong nước còn ở vị trí thấp trong chuỗi giá trị toàn cầu.","Thị trường xuất khẩu của Việt Nam ngày càng bị thu hẹp, mất dần các đơn hàng lớn.","Doanh nghiệp FDI không còn đầu tư, mở rộng sản xuất tại Việt Nam nữa.","Hàng hóa Việt Nam không được các nước nhập khẩu chấp nhận, kiểm định."],"answer":0,"exp":"Doanh nghiệp trong nước chủ yếu làm gia công, lắp ráp với tỉ lệ nội địa hóa thấp và ít tham gia khâu thiết kế, phân phối (những khâu tạo giá trị gia tăng cao) phản ánh thách thức doanh nghiệp Việt Nam còn nằm ở vị trí thấp trong chuỗi giá trị toàn cầu."},{"passage":"Năm 2025, kim ngạch xuất khẩu của Việt Nam tăng trưởng khá nhưng phần lớn giá trị gia tăng vẫn thuộc về các doanh nghiệp FDI; doanh nghiệp trong nước chủ yếu gia công, lắp ráp với tỉ lệ nội địa hóa thấp và ít tham gia vào khâu thiết kế, phân phối sản phẩm.","q":"Chính sách nào sau đây của Nhà nước trực tiếp góp phần giải quyết thách thức trên?","options":["Tăng thuế nhập khẩu đối với mọi mặt hàng vào Việt Nam.","Hạn chế doanh nghiệp FDI mở rộng sản xuất trong nước.","Giảm giá bán hàng xuất khẩu để tăng sản lượng bán ra.","Hỗ trợ doanh nghiệp trong nước đổi mới công nghệ."],"answer":3,"exp":"Để nâng cao vị trí trong chuỗi giá trị toàn cầu và tăng tỉ lệ nội địa hóa, Nhà nước cần trực tiếp hỗ trợ doanh nghiệp trong nước đổi mới công nghệ, nâng cao năng lực sản xuất và giá trị gia tăng thay vì đóng cửa hay hạn chế FDI."},{"q":"Doanh nghiệp đã xử lí chất thải đạt chuẩn theo quy định, nhưng vẫn đầu tư thêm hệ thống lọc tốt hơn và tự nguyện công khai kết quả đo nước thải, khí thải dù pháp luật không bắt buộc. Việc đầu tư hệ thống lọc tốt hơn thể hiện hình thức trách nhiệm xã hội nào sau đây?","options":["Trách nhiệm pháp lí.","Trách nhiệm đạo đức.","Trách nhiệm nhân văn.","Trách nhiệm kinh tế."],"answer":1,"exp":"Thực hiện đúng mức quy định môi trường là trách nhiệm pháp lí. Việc tự nguyện vượt chuẩn bằng cách đầu tư thêm hệ thống lọc tốt hơn và công khai minh bạch kết quả đo phát thải vì sức khỏe cộng đồng là biểu hiện của trách nhiệm đạo đức của doanh nghiệp."},{"q":"Gia đình anh T có thu nhập 80 triệu đồng/tháng, chi thiết yếu tối thiểu 36 triệu đồng và đặt mục tiêu tiết kiệm 360 triệu đồng trong 12 tháng. Để đạt mục tiêu, tỉ lệ chi thiết yếu, chi không thiết yếu và tiết kiệm mỗi tháng cần là","options":["45:20:35.","50:15:35.","45:17,5:37,5.","40:25:35."],"answer":2,"exp":"Mỗi tháng gia đình cần tiết kiệm: 360 / 12 = 30 triệu đồng, chiếm 30 / 80 × 100% = 37,5% thu nhập. Chi thiết yếu: 36 / 80 × 100% = 45%. Phần còn lại cho chi không thiết yếu: 80 - 36 - 30 = 14 triệu đồng, chiếm 14 / 80 × 100% = 17,5%. Tỉ lệ đúng là 45:17,5:37,5."},{"q":"Chị L làm nghề tự do, tham gia bảo hiểm xã hội tự nguyện và đã đóng đủ 6 tháng trong 12 tháng trước khi sinh con. Theo quy định hiện hành, chị L được hưởng quyền lợi nào sau đây?","options":["Trợ cấp thai sản 2.000.000 đồng cho mỗi con.","Chế độ thai sản như lao động nữ đóng bảo hiểm bắt buộc.","Trợ cấp thất nghiệp trong thời gian nghỉ sinh.","Không được hưởng quyền lợi nào khi sinh con."],"answer":0,"exp":"Theo Luật Bảo hiểm xã hội năm 2024 (hiệu lực từ 01/7/2025), người tham gia bảo hiểm xã hội tự nguyện đã đóng đủ 6 tháng trở lên trong 12 tháng trước khi sinh con được hưởng trợ cấp thai sản 2.000.000 đồng cho mỗi con sinh ra (không nghỉ 6 tháng hưởng lương như bảo hiểm xã hội bắt buộc)."},{"q":"Trước khi mở trung tâm ngoại ngữ, anh K nghiên cứu số lượng học sinh trong khu vực, học phí của các trung tâm đối thủ và khả năng tuyển giáo viên. Việc làm này thuộc bước nào trong lập kế hoạch kinh doanh?","options":["Xác định chiến lược kinh doanh.","Xác định mục tiêu kinh doanh.","Đánh giá rủi ro và giải pháp.","Phân tích điều kiện thực hiện."],"answer":3,"exp":"Tìm hiểu nhu cầu khách hàng (số lượng học sinh), đối thủ cạnh tranh (học phí các trung tâm khác) và nguồn lực nội tại (khả năng tuyển giáo viên) thuộc bước phân tích các điều kiện thực hiện ý tưởng kinh doanh."},{"passage":"Anh D dự định mở quán cà phê với vốn đầu tư 900 triệu đồng, tổng chi phí hằng tháng 70 triệu đồng. Anh khảo sát nhu cầu của nhân viên văn phòng quanh khu vực, xác định nhóm khách hàng mục tiêu, xây dựng thực đơn và chương trình khuyến mại cho khách hàng thân thiết. Anh dự kiến hoàn vốn đầu tư ban đầu sau 15 tháng.","q":"Để hoàn vốn đầu tư ban đầu sau 15 tháng, anh D cần đạt doanh thu trung bình mỗi tháng là","options":["120 triệu đồng.","130 triệu đồng.","140 triệu đồng.","150 triệu đồng."],"answer":1,"exp":"Lợi nhuận cần đạt mỗi tháng để hoàn vốn 900 triệu đồng sau 15 tháng là: 900 / 15 = 60 triệu đồng/tháng. Doanh thu trung bình cần đạt mỗi tháng = Lợi nhuận + Chi phí hằng tháng = 60 + 70 = 130 triệu đồng."},{"passage":"Anh D dự định mở quán cà phê với vốn đầu tư 900 triệu đồng, tổng chi phí hằng tháng 70 triệu đồng. Anh khảo sát nhu cầu của nhân viên văn phòng quanh khu vực, xác định nhóm khách hàng mục tiêu, xây dựng thực đơn và chương trình khuyến mại cho khách hàng thân thiết. Anh dự kiến hoàn vốn đầu tư ban đầu sau 15 tháng.","q":"Anh D đã thực hiện các bước nào sau đây trong lập kế hoạch kinh doanh?","options":["Xác định ý tưởng; phân tích điều kiện; xác định chiến lược kinh doanh.","Xác định mục tiêu kinh doanh; đánh giá rủi ro; điều chỉnh kế hoạch kinh doanh.","Phân tích điều kiện thực hiện; đánh giá rủi ro; xác định mục tiêu kinh doanh.","Xác định chiến lược kinh doanh; đánh giá rủi ro; điều chỉnh kế hoạch kinh doanh."],"answer":0,"exp":"Mở quán cà phê là xác định ý tưởng kinh doanh; khảo sát nhu cầu nhân viên văn phòng và xác định khách hàng mục tiêu là phân tích điều kiện thực hiện; xây dựng thực đơn và chương trình khuyến mại là xác định chiến lược kinh doanh."},{"q":"Công ty X tài trợ xây dựng thư viện cho trường học ở vùng khó khăn và cấp học bổng cho học sinh nghèo. Đây là biểu hiện của hình thức trách nhiệm xã hội nào sau đây?","options":["Trách nhiệm kinh tế đối với doanh nghiệp.","Trách nhiệm pháp lí của doanh nghiệp.","Trách nhiệm đạo đức của doanh nghiệp.","Trách nhiệm nhân văn của doanh nghiệp."],"answer":3,"exp":"Hoạt động tự nguyện đóng góp cho cộng đồng như tài trợ xây dựng thư viện và cấp học bổng cho học sinh nghèo thể hiện trách nhiệm nhân văn (từ thiện) của doanh nghiệp."},{"q":"Gia đình chị M tiết kiệm 10 triệu đồng mỗi tháng để đạt mục tiêu 180 triệu đồng mua ô tô sau 18 tháng. Sau 6 tháng, gia đình rút 30 triệu đồng từ khoản tiết kiệm này để sửa nhà khẩn cấp. Nếu vẫn tiết kiệm 10 triệu đồng mỗi tháng, gia đình sẽ đạt mục tiêu mua ô tô chậm hơn dự kiến bao lâu?","options":["Chậm hơn 2 tháng.","Chậm hơn 3 tháng.","Không chậm hơn dự kiến.","Chậm hơn 6 tháng."],"answer":1,"exp":"Mỗi tháng gia đình tiết kiệm 10 triệu đồng. Khi rút ra 30 triệu đồng để sửa nhà khẩn cấp, số tháng cần tiết kiệm bù là: 30 / 10 = 3 tháng. Vậy gia đình sẽ đạt mục tiêu chậm hơn dự kiến 3 tháng."},{"q":"Bà cụ 85 tuổi sống một mình, không có lương hưu, hằng tháng được nhận trợ cấp của Nhà nước và được cấp thẻ bảo hiểm y tế miễn phí. Việc hỗ trợ bà cụ thuộc chính sách an sinh xã hội nào sau đây?","options":["Chính sách ưu đãi cho người già.","Chính sách bảo hiểm xã hội bắt buộc.","Chính sách trợ giúp xã hội thường xuyên.","Chính sách trợ giúp xã hội đột xuất."],"answer":2,"exp":"Việc Nhà nước hỗ trợ tiền trợ cấp hằng tháng và cấp thẻ BHYT miễn phí cho người cao tuổi sống cô đơn, không có lương hưu thuộc chính sách trợ giúp xã hội thường xuyên (không phải đột xuất do thiên tai, dịch bệnh)."},{"q":"Doanh nghiệp chọn bán sản phẩm qua sàn thương mại điện tử, tập trung vào khách hàng trẻ và áp dụng chính sách giao hàng nhanh trong ngày. Nội dung này thuộc bước nào trong lập kế hoạch kinh doanh?","options":["Phân tích điều kiện thực hiện kế hoạch kinh doanh.","Xác định chiến lược kinh doanh.","Xác định mục tiêu kinh doanh của doanh nghiệp.","Đánh giá rủi ro và giải pháp thực hiện kế hoạch."],"answer":1,"exp":"Lựa chọn kênh phân phối (sàn thương mại điện tử), phân khúc trọng tâm (khách hàng trẻ) và phương thức phục vụ (giao hàng nhanh trong ngày) là nội dung của bước xác định chiến lược kinh doanh."},{"q":"Công ty cải tiến công nghệ sản xuất giúp giảm chi phí, hạ giá thành và nâng cao chất lượng sản phẩm. Việc làm này thể hiện hình thức trách nhiệm xã hội nào của doanh nghiệp?","options":["Trách nhiệm đạo đức.","Trách nhiệm nhân văn.","Trách nhiệm pháp lí.","Trách nhiệm kinh tế."],"answer":3,"exp":"Cải tiến công nghệ để nâng cao năng suất, giảm chi phí, hạ giá thành và cung ứng sản phẩm chất lượng, hoạt động hiệu quả và có lợi nhuận là biểu hiện cốt lõi của trách nhiệm kinh tế."},{"q":"Gia đình chị H thuê nhà tại thành phố lớn nên chi thiết yếu chiếm 55% thu nhập. Cách quản lí thu, chi phù hợp nhất là","options":["Cắt chi thiết yếu xuống đúng 50% thu nhập của gia đình.","Ngừng tiết kiệm cho đến khi chuyển nhà.","Vay tiêu dùng để bù phần chi thiết yếu vượt mức.","Giảm chi không thiết yếu để vẫn duy trì tiết kiệm."],"answer":3,"exp":"Quy tắc 50:30:20 hay 50:20:30 mang tính linh hoạt theo hoàn cảnh. Khi chi thiết yếu bắt buộc tăng lên 55% do thuê nhà, cách hợp lí nhất là cắt giảm khoản chi không thiết yếu (như giải trí, mua sắm cá nhân) để vẫn duy trì thói quen tiết kiệm."},{"q":"Một cơ sở kinh doanh phụ thuộc hoàn toàn vào một nguồn nguyên liệu nhập khẩu, chủ cơ sở dự kiến tìm thêm nguồn cung trong nước để phòng khi giá nhập khẩu tăng cao. Việc làm này thể hiện bước nào trong lập kế hoạch kinh doanh?","options":["Đánh giá rủi ro và giải pháp.","Xác định định hướng kinh doanh.","Phân tích điều kiện thực hiện.","Xác định mục tiêu kinh doanh."],"answer":0,"exp":"Chủ động dự báo tình huống bất lợi (giá nguyên liệu nhập khẩu tăng cao, đứt gãy nguồn cung) và đề ra biện pháp phòng ngừa (tìm thêm nguồn cung trong nước) thuộc bước đánh giá rủi ro tiềm ẩn và đề xuất giải pháp xử lí."},{"q":"Việc doanh nghiệp xây dựng quy tắc đạo đức kinh doanh, thiết lập hệ thống kiểm soát nội bộ chặt chẽ và kiên quyết nói không với các hành vi hối lộ để giành lợi thế cạnh tranh là thể hiện trách nhiệm xã hội nào sau đây?","options":["Trách nhiệm thực hiện các hoạt động từ thiện và hỗ trợ cộng đồng.","Trách nhiệm bảo vệ môi trường và sử dụng tiết kiệm tài nguyên.","Trách nhiệm đảm bảo quyền lợi và an toàn cho người lao động.","Trách nhiệm tuân thủ pháp luật và phòng, chống tham nhũng."],"answer":3,"exp":"Nói không với hối lộ, thiết lập kiểm soát nội bộ minh bạch và giữ liêm chính trong kinh doanh thể hiện trách nhiệm tuân thủ pháp luật và phòng, chống tham nhũng của doanh nghiệp."},{"q":"Việc các thành viên trong gia đình cùng bàn bạc, thống nhất khoản tiền cần tích lũy để mua nhà trong 5 năm tới thuộc bước nào trong quản lí thu, chi gia đình?","options":["Xác định nguồn thu nhập.","Thảo luận mục tiêu tài chính.","Thống nhất tỉ lệ phân chia thu nhập.","Thực hiện, ghi chép và điều chỉnh."],"answer":1,"exp":"Xác định rõ số tiền cần đạt được và thời hạn hoàn thành (mua nhà trong 5 năm tới) là nội dung của bước thảo luận để xác định mục tiêu tài chính và thời gian thực hiện."},{"q":"Chị Q mở một cửa hàng quần áo và cho rằng phong cách thời trang mà chị Q yêu thích thì khách hàng cũng sẽ thích. Việc làm của chị Q đã bỏ qua bước nào trong lập kế hoạch kinh doanh?","options":["Xác định ý tưởng kinh doanh.","Phân tích rủi ro tiềm ẩn và biện pháp xử lí rủi ro trong kinh doanh.","Phân tích điều kiện thực hiện ý tưởng kinh doanh.","Xác định kế hoạch tài chính."],"answer":2,"exp":"Chị Q áp đặt sở thích cá nhân mà không khảo sát thị hiếu, nhu cầu thực tế của khách hàng mục tiêu là đã bỏ qua bước phân tích điều kiện thực hiện ý tưởng kinh doanh (cụ thể là phân tích thị trường và khách hàng)."},{"q":"Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp?","options":["Cải tiến mẫu mã sản phẩm.","Xây dựng thương hiệu tích cực.","Doanh nghiệp được người tiêu dùng tin tưởng, ủng hộ.","Góp phần nâng cao sức khỏe, tầm vóc người Việt."],"answer":0,"exp":"Thực hiện trách nhiệm xã hội giúp doanh nghiệp xây dựng thương hiệu tích cực, được người tiêu dùng tin tưởng ủng hộ và đóng góp cho sự phát triển bền vững của cộng đồng. Cải tiến mẫu mã sản phẩm chỉ là hoạt động kĩ thuật/marketing nhằm thu hút khách hàng, không phải ý nghĩa của trách nhiệm xã hội."},{"q":"Gia đình anh P có thu nhập 50 triệu đồng/tháng, chi thiết yếu 25 triệu đồng, chi không thiết yếu 10 triệu đồng. Số tiền gia đình anh P tiết kiệm được mỗi tháng là","options":["10 triệu đồng.","12 triệu đồng.","15 triệu đồng.","20 triệu đồng."],"answer":2,"exp":"Số tiền tiết kiệm mỗi tháng = Tổng thu nhập - Chi thiết yếu - Chi không thiết yếu = 50 - 25 - 10 = 15 triệu đồng."},{"q":"Khi phân tích yếu tố về khách hàng để lập kế hoạch kinh doanh, các chủ thể không cần quan tâm đến nội dung nào dưới đây?","options":["Nguồn gốc xuất thân.","Hành vi tiêu dùng của khách hàng mục tiêu.","Nhu cầu khách hàng.","Độ tuổi khách hàng."],"answer":0,"exp":"Khi phân tích khách hàng mục tiêu, chủ kinh doanh cần tìm hiểu nhu cầu, thị hiếu, độ tuổi, thu nhập và hành vi tiêu dùng. Nguồn gốc xuất thân không phải là yếu tố cần thiết khi xác định chiến lược phục vụ khách hàng."},{"q":"Doanh nghiệp đầu tư dây chuyền sản xuất sạch, tạo việc làm cho lao động địa phương và đóng góp ngân sách nhà nước. Nhận định nào sau đây đúng nhất về trách nhiệm xã hội của doanh nghiệp này?","options":["Chỉ thực hiện trách nhiệm nhân văn.","Chỉ thực hiện trách nhiệm pháp lí.","Thực hiện trách nhiệm kinh tế gắn với trách nhiệm đối với cộng đồng.","Không thực hiện trách nhiệm xã hội vì mục đích duy nhất là lợi nhuận của doanh nghiệp."],"answer":2,"exp":"Tạo việc làm và đóng góp ngân sách là biểu hiện của trách nhiệm kinh tế và pháp lí; đầu tư sản xuất sạch bảo vệ môi trường hướng tới lợi ích chung của xã hội. Do đó, doanh nghiệp đã thực hiện trách nhiệm kinh tế gắn với trách nhiệm đối với cộng đồng."}],"tf":[{"passage":"Doanh nghiệp X xuất khẩu nông sản sang thị trường EU, tận dụng ưu đãi thuế quan từ EVFTA để mở rộng đơn hàng. Để đáp ứng tiêu chuẩn của EU, doanh nghiệp đầu tư hệ thống truy xuất nguồn gốc và kiểm định chất lượng cho toàn bộ vùng nguyên liệu. Tuy nhiên, một số hộ nông dân liên kết với doanh nghiệp đã sử dụng thuốc bảo vệ thực vật không đúng quy định, khiến lô hàng có nguy cơ bị trả lại. Doanh nghiệp đã chủ động tạm dừng thu mua từ các hộ này, hỗ trợ tập huấn lại quy trình sản xuất an toàn cho bà con.","q":"Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:","items":[{"label":"a","text":"EVFTA là hiệp định thương mại tự do, thuộc hình thức khu vực mậu dịch tự do theo mức độ liên kết trong hội nhập kinh tế quốc tế.","correct":true,"exp":"Đúng. EVFTA (Hiệp định thương mại tự do giữa Việt Nam và EU) thuộc hình thức khu vực mậu dịch tự do (FTA) xét theo mức độ liên kết trong hội nhập kinh tế quốc tế."},{"label":"b","text":"Việc doanh nghiệp X đầu tư hệ thống truy xuất nguồn gốc theo tiêu chuẩn EU là thực hiện trách nhiệm kinh tế của doanh nghiệp.","correct":false,"exp":"Sai. Đầu tư hệ thống truy xuất nguồn gốc và kiểm định chất lượng để đảm bảo an toàn thực phẩm, đáp ứng tiêu chuẩn của thị trường nhập khẩu là thể hiện trách nhiệm pháp lí và đạo đức (bảo vệ người tiêu dùng), không chỉ đơn thuần là trách nhiệm kinh tế."},{"label":"c","text":"Doanh nghiệp X mở rộng được thị trường xuất khẩu nhờ ưu đãi thuế quan cho thấy hội nhập kinh tế quốc tế mang lại cơ hội cho doanh nghiệp trong nước.","correct":true,"exp":"Đúng. Tiếp cận thị trường rộng lớn hơn với thuế suất ưu đãi nhờ các FTA là cơ hội điển hình mà hội nhập kinh tế quốc tế mang lại cho doanh nghiệp."},{"label":"d","text":"Việc doanh nghiệp hỗ trợ tập huấn miễn phí và cam kết thu mua lại nông sản khi bà con sản xuất đúng quy trình là biểu hiện của trách nhiệm nhân văn của doanh nghiệp.","correct":false,"exp":"Sai. Đây là giải pháp quản trị chuỗi cung ứng gắn với lợi ích sản xuất và cam kết chất lượng của chính doanh nghiệp (trách nhiệm kinh tế/đạo đức), không phải hoạt động từ thiện thuần túy mang tính nhân văn."}]},{"passage":"Anh K kí hợp đồng lao động 2 năm với Công ty Y, được công ty đóng bảo hiểm đầy đủ theo quy định. Sau 8 tháng làm việc, anh K thỏa thuận nghỉ việc trước thời hạn vì lí do cá nhân. Chị L làm nghề tự do, tham gia bảo hiểm xã hội tự nguyện và tự lựa chọn mức đóng phù hợp với thu nhập. Khi sinh con, chị L đề nghị cơ quan bảo hiểm xã hội chi trả chế độ thai sản như lao động nữ đóng bảo hiểm xã hội bắt buộc.","q":"Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:","items":[{"label":"a","text":"Anh K đủ điều kiện được hưởng trợ cấp thất nghiệp trong thời gian tìm việc làm mới.","correct":false,"exp":"Sai. Để hưởng trợ cấp thất nghiệp, người lao động phải đóng bảo hiểm thất nghiệp từ đủ 12 tháng trở lên trong 24 tháng trước khi chấm dứt hợp đồng lao động. Anh K mới làm việc và đóng 8 tháng nên chưa đủ điều kiện."},{"label":"b","text":"Trong thời gian làm việc tại Công ty Y, anh K có quyền lựa chọn mức đóng bảo hiểm xã hội bắt buộc phù hợp với thu nhập.","correct":false,"exp":"Sai. Mức đóng bảo hiểm xã hội bắt buộc được tính theo tỉ lệ quy định trên tiền lương ghi trong hợp đồng lao động, người lao động không được tự lựa chọn mức đóng."},{"label":"c","text":"Chị L được lựa chọn mức đóng bảo hiểm xã hội tự nguyện và khi đủ điều kiện sẽ được hưởng chế độ hưu trí, tử tuất và trợ cấp thai sản.","correct":true,"exp":"Đúng. Theo Luật Bảo hiểm xã hội năm 2024, người tham gia BHXH tự nguyện được lựa chọn mức đóng phù hợp thu nhập và khi đủ điều kiện được hưởng các chế độ hưu trí, tử tuất và trợ cấp thai sản."},{"label":"d","text":"Chị L được hưởng chế độ thai sản như lao động nữ đóng bảo hiểm xã hội bắt buộc, gồm nghỉ 6 tháng và trợ cấp theo mức tiền lương đóng bảo hiểm.","correct":false,"exp":"Sai. Người tham gia BHXH tự nguyện khi sinh con (nếu đóng đủ 6 tháng trong 12 tháng trước khi sinh) chỉ được hưởng khoản trợ cấp thai sản 2.000.000 đồng/con, không được nghỉ 6 tháng hưởng chế độ như BHXH bắt buộc."}]},{"passage":"Anh T muốn mở một cửa tiệm sửa chữa xe máy tại nơi đang sinh sống. Anh đã tiến hành nghiên cứu thị trường và thu được các thông tin sau: dân cư khu vực này có khoảng 3.000 người với hơn 1.200 chiếc xe máy; khu dân cư nằm trên trục giao thông chính của huyện nên lượng xe máy lưu thông lớn; trên địa bàn đã có 2 tiệm sửa chữa xe uy tín. Sau khi phân tích, đánh giá, anh T dự đoán rằng nếu anh làm tốt, sau 1 năm, anh có thể thu hút được khoảng 40% số khách của khu vực này.","q":"Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:","items":[{"label":"a","text":"Mục tiêu của anh T khi phân tích thị trường chỉ để xác định đối thủ cạnh tranh.","correct":false,"exp":"Sai. Phân tích thị trường không chỉ để xác định đối thủ cạnh tranh mà còn nhằm đánh giá quy mô dân cư, nhu cầu sử dụng dịch vụ (số lượng xe máy, lưu lượng giao thông) và ước tính thị phần tiềm năng."},{"label":"b","text":"Khi lập kế hoạch kinh doanh, anh T cần phải ước tính lượng khách dựa vào phân tích số lượng xe máy và lượng xe lưu thông qua địa bàn.","correct":true,"exp":"Đúng. Số lượng xe máy của dân cư và lưu lượng xe lưu thông là căn cứ thực tế quan trọng để dự báo lượng khách hàng tiềm năng và khả năng sinh lợi của tiệm sửa xe."},{"label":"c","text":"Anh T không cần phải tìm hiểu các cửa hàng sửa xe khi ước tính lượng khách.","correct":false,"exp":"Sai. Trên địa bàn đã có 2 tiệm sửa xe uy tín, nên anh T bắt buộc phải tìm hiểu đối thủ cạnh tranh để ước tính chính xác thị phần có thể thu hút được."},{"label":"d","text":"Phân tích thị trường giúp anh T xác định được quy mô cửa hàng.","correct":true,"exp":"Đúng. Từ việc ước tính lượng khách hàng tiềm năng và mức độ cạnh tranh, anh T có thể quyết định quy mô cửa hàng, số lượng nhân lực và mức vốn đầu tư phù hợp."}]},{"passage":"Gia đình anh T có thu nhập 70 triệu đồng/tháng, chi phí tối thiểu cho tiền thuê nhà, ăn uống và học tập của hai con là 35 triệu đồng. Gia đình đặt mục tiêu tiết kiệm 252 triệu đồng trong 12 tháng để mua ô tô, đồng thời trích một phần tiền tiết kiệm lập quỹ dự phòng cho các tình huống bất ngờ. Anh T cũng thường xuyên ủng hộ quỹ khuyến học của địa phương và tham gia các hoạt động thiện nguyện tại nơi cư trú.","q":"Dựa vào đoạn thông tin trên, em hãy xác định mỗi nhận định sau đây là Đúng hay Sai:","items":[{"label":"a","text":"Quỹ dự phòng của gia đình anh T là một mục đích của tiền tiết kiệm, dùng để ứng phó với rủi ro bất ngờ.","correct":true,"exp":"Đúng. Lập quỹ dự phòng là một trong những mục tiêu quan trọng của khoản tiền tiết kiệm, giúp gia đình chủ động ứng phó với các biến cố như ốm đau, mất việc hay sửa chữa khẩn cấp."},{"label":"b","text":"Gia đình anh T bắt buộc phải phân chia thu nhập theo đúng tỉ lệ 50% chi thiết yếu, 30% tiết kiệm và 20% chi không thiết yếu như mọi gia đình khác.","correct":false,"exp":"Sai. Quy tắc 50:30:20 hay 50:20:30 chỉ mang tính tham khảo. Mỗi gia đình có mức thu nhập, hoàn cảnh và mục tiêu tài chính khác nhau nên cần điều chỉnh tỉ lệ linh hoạt cho phù hợp."},{"label":"c","text":"Việc anh T ủng hộ quỹ khuyến học và tham gia hoạt động thiện nguyện thể hiện trách nhiệm nhân văn đối với cộng đồng.","correct":true,"exp":"Đúng. Các hoạt động tự nguyện chia sẻ, ủng hộ quỹ khuyến học và làm thiện nguyện thể hiện tinh thần tương thân tương ái, trách nhiệm nhân văn với cộng đồng."},{"label":"d","text":"Để đạt mục tiêu tiết kiệm, gia đình anh T cần tiết kiệm 30% thu nhập mỗi tháng.","correct":true,"exp":"Đúng. Số tiền cần tiết kiệm mỗi tháng = 252 / 12 = 21 triệu đồng. Tỉ lệ so với thu nhập = 21 / 70 × 100% = 30%."}]}]};
+
+
+    function kttx4Mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function kttx4SeededShuffle(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = out[i];
+        out[i] = out[j];
+        out[j] = tmp;
+      }
+      return out;
+    }
+
+    function buildKttx4Banks(mcqList, tfList) {
+      const codes = ['121', '122', '123', '124', '125', '126', '127', '128'];
+      const subLabels = ['a', 'b', 'c', 'd'];
+      const banks = {};
+
+      // Group MCQs keeping shared-passage pairs strictly adjacent and in order
+      const units = [];
+      for (let i = 0; i < mcqList.length; i++) {
+        if (i + 1 < mcqList.length && mcqList[i].passage && mcqList[i].passage === mcqList[i + 1].passage) {
+          units.push([mcqList[i], mcqList[i + 1]]);
+          i++;
+        } else {
+          units.push([mcqList[i]]);
+        }
+      }
+
+      codes.forEach((code, codeIdx) => {
+        const items = [];
+        if (codeIdx === 0) {
+          // Canonical master code 121
+          mcqList.forEach((q, idx) => {
+            const entry = { qNum: idx + 1, type: 'mcq' };
+            if (q.passage) entry.passage = q.passage;
+            entry.q = q.q;
+            entry.options = q.options.slice();
+            entry.answer = q.answer;
+            entry.exp = q.exp;
+            items.push(entry);
+          });
+          tfList.forEach((q, idx) => {
+            items.push({
+              qNum: 24 + idx + 1,
+              type: 'true_false',
+              passage: q.passage,
+              q: q.q,
+              items: q.items.map(it => ({
+                label: it.label,
+                text: it.text,
+                correct: it.correct,
+                exp: it.exp
+              }))
+            });
+          });
+        } else {
+          const rng = kttx4Mulberry32(402026 + codeIdx * 7919);
+          const shuffledUnits = kttx4SeededShuffle(units, rng);
+          let qNum = 1;
+          shuffledUnits.forEach(unit => {
+            unit.forEach(q => {
+              const mappedOpts = kttx4SeededShuffle(
+                q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer })),
+                rng
+              );
+              const entry = { qNum: qNum++, type: 'mcq' };
+              if (q.passage) entry.passage = q.passage;
+              entry.q = q.q;
+              entry.options = mappedOpts.map(o => o.text);
+              entry.answer = mappedOpts.findIndex(o => o.isCorrect);
+              entry.exp = q.exp;
+              items.push(entry);
+            });
+          });
+
+          const shuffledTf = kttx4SeededShuffle(tfList, rng);
+          shuffledTf.forEach((q, idx) => {
+            const shuffledSubs = kttx4SeededShuffle(q.items, rng);
+            items.push({
+              qNum: 24 + idx + 1,
+              type: 'true_false',
+              passage: q.passage,
+              q: q.q,
+              items: shuffledSubs.map((it, sIdx) => ({
+                label: subLabels[sIdx],
+                text: it.text,
+                correct: it.correct,
+                exp: it.exp
+              }))
+            });
+          });
+        }
+        banks[code] = items;
+      });
+      return banks;
+    }
+
+    const KTTX4_BANKS = buildKttx4Banks(EXAM_DATA.mcq || [], EXAM_DATA.tf || []);
+    let currentCode = '121';
+    let isStartingQuiz = false;
+
+    function getBank(code) {
+      return KTTX4_BANKS[code] || KTTX4_BANKS['121'];
+    }
+
+    function getStudentCodeStorageKey(sClass, name) {
+      return 'kttx4_assigned_' + normText(sClass) + '_' + normText(name);
+    }
+
+    function isPreviewName(name) {
+      return /tr[aả]i nghi[eệ]m/i.test(String(name || ''));
+    }
+
+    function updateMaDeBox() {
+      const box = document.getElementById('ma-de-box');
+      const v = document.getElementById('ma-de-value');
+      if (!box || !v) return;
+      try {
+        const param = new URLSearchParams(location.search).get('ma');
+        if (param && KTTX4_BANKS[param]) {
+          v.innerText = 'Mã đề ' + param;
+          return;
+        }
+      } catch(e) {}
+      const cs = document.getElementById('student-class');
+      let c = cs ? cs.value.trim() : '';
+      if (c === 'Khác') c = (document.getElementById('student-class-other')?.value || '').trim();
+      const ns = document.getElementById('student-name-select');
+      const nc = document.getElementById('student-name-custom');
+      let n = isManualNameMode ? (nc ? nc.value.trim() : '') : ((ns && ns.value && ns.value !== '__custom__') ? ns.value.trim() : (nc ? nc.value.trim() : ''));
+      if (c && n && !isPreviewName(n)) {
+        try {
+          const existing = localStorage.getItem(getStudentCodeStorageKey(c, n));
+          if (existing && KTTX4_BANKS[existing]) {
+            v.innerText = 'Mã đề ' + existing;
+            return;
+          }
+        } catch(e) {}
+      }
+      v.innerText = 'Cấp tự động khi bấm Bắt đầu (121 – 128)';
+    }
+
+    async function getNextArrivalExamCode(sClass, name) {
+      try {
+        const param = new URLSearchParams(location.search).get('ma');
+        if (param && KTTX4_BANKS[param]) return param;
+      } catch(e) {}
+
+      const isPreview = isPreviewName(name);
+      const stuKey = getStudentCodeStorageKey(sClass, name);
+      if (!isPreview) {
+        try {
+          const existing = localStorage.getItem(stuKey);
+          if (existing && KTTX4_BANKS[existing]) return existing;
+        } catch(e) {}
+      }
+
+      let assigned = null;
+      try {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tid = controller ? setTimeout(() => controller.abort(), 4000) : null;
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=nextCode&exam=kttx4&_t=${Date.now()}`, controller ? { signal: controller.signal } : {});
+        if (tid) clearTimeout(tid);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.code && KTTX4_BANKS[String(data.code)]) {
+            assigned = String(data.code);
+          }
+        }
+      } catch(e) {}
+
+      if (!assigned) {
+        let seq = 0;
+        try {
+          const savedSeq = localStorage.getItem('kttx4_local_seq');
+          if (savedSeq !== null && !isNaN(parseInt(savedSeq, 10))) {
+            seq = parseInt(savedSeq, 10);
+          } else {
+            seq = isPreview ? 0 : (Math.floor(Date.now() / 1000) % 8);
+          }
+          localStorage.setItem('kttx4_local_seq', String(seq + 1));
+        } catch(e) {
+          seq = Math.floor(Date.now() / 1000) % 8;
+        }
+        assigned = String(121 + (seq % 8));
+      }
+
+      if (!isPreview) {
+        try { localStorage.setItem(stuKey, assigned); } catch(e) {}
+      }
+      return assigned;
+    }
 
     let currentQuiz = [];
     let currentIndex = 0;
@@ -411,6 +621,7 @@
       if (nameSelect && nameSelect.value === '__custom__') {
         toggleCustomName(true);
       }
+      updateMaDeBox();
     }
 
     function onClassChange() {
@@ -466,6 +677,7 @@
           if (hint) hint.innerHTML = '💡 Em chọn lớp trước, hệ thống sẽ tự động hiện danh sách họ tên để chọn nhanh và không bị sai sót.';
         }
       }
+      updateMaDeBox();
     }
 
     function handleTabLeave() {
@@ -567,7 +779,9 @@
       if (timeoutModal) timeoutModal.classList.add('hidden');
     }
 
-    function startQuiz() {
+    async function startQuiz() {
+      if (isStartingQuiz) return;
+
       const classSelect = document.getElementById('student-class');
       let sClass = classSelect ? classSelect.value.trim() : '';
       if (sClass === 'Khác') {
@@ -588,8 +802,6 @@
         }
       }
 
-      const shuffleOptions = document.getElementById('shuffle-options-check')?.checked ?? true;
-
       if (!sClass) {
         alert("Em vui lòng chọn '1. Lớp của em' trước khi bắt đầu làm bài nhé!");
         if (classSelect) classSelect.focus();
@@ -602,49 +814,45 @@
         return;
       }
 
+      isStartingQuiz = true;
+      const startBtn = document.getElementById('btn-start-quiz');
+      const prevBtnHtml = startBtn ? startBtn.innerHTML : '';
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.innerHTML = '<span>⏳</span> <span>Đang cấp mã đề...</span>';
+      }
+
+      try {
+        currentCode = await getNextArrivalExamCode(sClass, name);
+      } finally {
+        isStartingQuiz = false;
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.innerHTML = prevBtnHtml;
+        }
+      }
+
       studentInfo.name = name;
       studentInfo.class = sClass;
 
-      // Chuẩn bị danh sách câu hỏi: Phần I (24 câu MCQ) + Phần II (4 câu Đúng/Sai)
-      const mcqQuestions = EXAM_DATA.mcq.map((q, idx) => ({
-        ...q,
-        type: 'mcq',
-        qNum: idx + 1,
-        part: 'Phần I'
-      }));
-
-      const tfQuestions = EXAM_DATA.tf.map((q, idx) => ({
-        ...q,
-        type: 'true_false',
-        qNum: 24 + idx + 1,
-        part: 'Phần II'
-      }));
-
-      // Map render options cho MCQ (giữ lại origIndex để ghi nhận đúng phương án gốc A/B/C/D)
-      const preparedMcq = mcqQuestions.map(item => {
-        if (!shuffleOptions) {
+      // Dựng đề cố định đúng theo mã đề được cấp (khớp 100% với giaovien.html và tra cứu lại)
+      const codeBank = getBank(currentCode);
+      currentQuiz = codeBank.map(item => {
+        if (item.type === 'true_false') {
           return {
             ...item,
-            renderOptions: [...item.options],
-            origOptionIndices: item.options.map((_, i) => i),
-            correctIndex: item.answer
+            part: 'Phần II'
           };
         }
-        const mappedOptions = item.options.map((text, idx) => ({
-          text,
-          origIdx: idx,
-          isCorrect: idx === item.answer
-        })).sort(() => Math.random() - 0.5);
-
         return {
           ...item,
-          renderOptions: mappedOptions.map(o => o.text),
-          origOptionIndices: mappedOptions.map(o => o.origIdx),
-          correctIndex: mappedOptions.findIndex(o => o.isCorrect)
+          type: 'mcq',
+          part: 'Phần I',
+          renderOptions: [...item.options],
+          origOptionIndices: [0, 1, 2, 3],
+          correctIndex: item.answer
         };
       });
-
-      currentQuiz = [...preparedMcq, ...tfQuestions];
 
       currentIndex = 0;
       userAnswersLog = [];
@@ -667,7 +875,7 @@
 
     function loadQuestion() {
       const qData = currentQuiz[currentIndex];
-      document.getElementById('question-number').innerText = `Câu hỏi ${currentIndex + 1}/${currentQuiz.length}`;
+      document.getElementById('question-number').innerText = `Câu hỏi ${currentIndex + 1}/${currentQuiz.length} • Mã đề ${currentCode}`;
       const partBadge = document.getElementById('part-badge');
       if (partBadge) {
         partBadge.innerText = qData.part || (qData.type === 'true_false' ? 'Phần II: Đúng/Sai' : 'Phần I: MCQ');
@@ -947,7 +1155,7 @@
       const timeElapsedStr = formatTime(secondsElapsed);
 
       document.getElementById('res-name').innerText = studentInfo.name;
-      document.getElementById('res-class').innerText = studentInfo.class;
+      document.getElementById('res-class').innerText = `${studentInfo.class} • Mã đề ${currentCode}`;
       document.getElementById('res-score').innerText = `${finalScore10} / 10`;
       document.getElementById('res-mcq-score').innerText = `${mcqScore.toFixed(2)}/6.0 (${mcqCorrectCount}/24 câu)`;
       document.getElementById('res-tf-score').innerText = `${tfScore.toFixed(2)}/4.0 (${tfFullCorrectCount}/4 câu)`;
@@ -988,7 +1196,7 @@
       const randomPart = Math.floor(1000 + Math.random() * 9000);
       const isViolationFlag = !isTimeout && (isAutoSubmit || tabSwitchCount >= MAX_TAB_SWITCH);
       const antiSuffix = `-V${tabSwitchCount}${isViolationFlag ? 'X' : ''}`;
-      const subCode = `#${cleanClass}-KTTX4-${randomPart}${antiSuffix}`;
+      const subCode = `#${cleanClass}-KTTX4-M${currentCode}-${randomPart}${antiSuffix}`;
       document.getElementById('res-sub-code').innerText = subCode;
 
       // Thu thập các câu làm sai theo thứ tự đề gốc kèm phương án gốc học sinh đã chọn
@@ -1015,7 +1223,7 @@
       });
 
       const wrongSummary = wrongItems.length > 0 ? `Sai: ${wrongItems.join(', ')}` : `Đúng 100% 🎉`;
-      const detailedCorrectCount = `${finalScore10}/10 • ${wrongSummary}`;
+      const detailedCorrectCount = `${finalScore10}/10 • ${wrongSummary} • Mã ${currentCode}`;
 
       renderReviewList('all');
 
@@ -1025,7 +1233,8 @@
         subCode: subCode,
         name: studentInfo.name,
         className: studentInfo.class,
-        lesson: "Kiểm tra thường xuyên 4 (KTTX 4 - Ôn tập 2 cuối HK1)",
+        lesson: `Kiểm tra thường xuyên 4 (KTTX 4 - Ôn tập 2 cuối HK1) - Mã đề ${currentCode}`,
+        maDe: currentCode,
         score: finalScore10,
         correctCount: detailedCorrectCount,
         timeElapsed: timeElapsedStr,
@@ -1351,72 +1560,70 @@
       return '0.0';
     }
 
-    function buildUserAnswersFromLookup(wrongText) {
+    function buildUserAnswersFromLookup(wrongText, bank) {
       const wrongList = parseWrongItems(wrongText);
+      const sourceBank = Array.isArray(bank) ? bank : getBank(currentCode);
       const logs = [];
-      (EXAM_DATA.mcq || []).forEach((q, idx) => {
-        const qNum = idx + 1;
+      sourceBank.forEach((q, idx) => {
+        const qNum = q.qNum || (idx + 1);
         const w = wrongList.find(x => x.qNum === qNum);
-        const isWrong = !!w;
-        let selectedIdx = q.answer;
-        let wasBlank = false;
-        if (isWrong) {
-          const cm = (w.detail || '').match(/^chọn:([A-D])$/i);
-          if (cm) {
-            selectedIdx = 'ABCD'.indexOf(cm[1].toUpperCase());
-          } else {
-            selectedIdx = null;
-            wasBlank = /^bỏ trống$/i.test(w.detail || '');
+        if (q.type === 'true_false') {
+          const wrongSubs = w ? w.subLabels : [];
+          const itemLogs = (q.items || []).map(it => {
+            const isSubWrong = wrongSubs.includes(it.label.toLowerCase());
+            return {
+              label: it.label,
+              text: it.text,
+              userChoice: isSubWrong ? !it.correct : it.correct,
+              correct: it.correct,
+              isCorrect: !isSubWrong,
+              exp: it.exp
+            };
+          });
+          const correctSubCount = itemLogs.filter(i => i.isCorrect).length;
+          let qScore = 0;
+          if (correctSubCount === 4) qScore = 1.0;
+          else if (correctSubCount === 3) qScore = 0.5;
+          else if (correctSubCount === 2) qScore = 0.25;
+          else if (correctSubCount === 1) qScore = 0.1;
+          logs.push({
+            qNum,
+            type: 'true_false',
+            passage: q.passage || '',
+            question: q.q,
+            items: itemLogs,
+            correctSubCount,
+            isCorrect: (correctSubCount === 4),
+            scoreAwarded: qScore
+          });
+        } else {
+          const isWrong = !!w;
+          let selectedIdx = q.answer;
+          let wasBlank = false;
+          if (isWrong) {
+            const cm = (w.detail || '').match(/^chọn:([A-D])$/i);
+            if (cm) {
+              selectedIdx = 'ABCD'.indexOf(cm[1].toUpperCase());
+            } else {
+              selectedIdx = null;
+              wasBlank = /^bỏ trống$/i.test(w.detail || '');
+            }
           }
+          logs.push({
+            qNum,
+            type: 'mcq',
+            passage: q.passage || '',
+            question: q.q,
+            options: q.options,
+            selectedIdx,
+            origSelectedIdx: selectedIdx,
+            correctIdx: q.answer,
+            isCorrect: !isWrong,
+            wasBlank,
+            scoreAwarded: !isWrong ? 0.25 : 0,
+            exp: q.exp
+          });
         }
-        logs.push({
-          qNum,
-          type: 'mcq',
-          passage: q.passage || '',
-          question: q.q,
-          options: q.options,
-          selectedIdx,
-          origSelectedIdx: selectedIdx,
-          correctIdx: q.answer,
-          isCorrect: !isWrong,
-          wasBlank,
-          scoreAwarded: !isWrong ? 0.25 : 0,
-          exp: q.exp
-        });
-      });
-
-      (EXAM_DATA.tf || []).forEach((q, idx) => {
-        const qNum = 24 + idx + 1;
-        const w = wrongList.find(x => x.qNum === qNum);
-        const wrongSubs = w ? w.subLabels : [];
-        const itemLogs = (q.items || []).map(it => {
-          const isSubWrong = wrongSubs.includes(it.label.toLowerCase());
-          return {
-            label: it.label,
-            text: it.text,
-            userChoice: isSubWrong ? !it.correct : it.correct,
-            correct: it.correct,
-            isCorrect: !isSubWrong,
-            exp: it.exp
-          };
-        });
-        const correctSubCount = itemLogs.filter(i => i.isCorrect).length;
-        let qScore = 0;
-        if (correctSubCount === 4) qScore = 1.0;
-        else if (correctSubCount === 3) qScore = 0.5;
-        else if (correctSubCount === 2) qScore = 0.25;
-        else if (correctSubCount === 1) qScore = 0.1;
-
-        logs.push({
-          qNum,
-          type: 'true_false',
-          passage: q.passage || '',
-          question: q.q,
-          items: itemLogs,
-          correctSubCount,
-          isCorrect: (correctSubCount === 4),
-          scoreAwarded: qScore
-        });
       });
       return logs;
     }
@@ -1499,6 +1706,13 @@
         }
 
         const latestSub = matches[matches.length - 1];
+        currentCode = '121';
+        {
+          const metaStr = String(latestSub.maDe || '') + ' ' + String(latestSub.subCode || '') + ' ' + String(latestSub.lesson || '') + ' ' + String(latestSub.correctCount || '');
+          const mMa = metaStr.match(/(?:M(?:ã đề|ã)?\s*|\b)(12[1-8])\b/i);
+          if (mMa) currentCode = mMa[1];
+        }
+        const rawBank = getBank(currentCode);
         let localLogSub = null;
         if (Array.isArray(latestSub.answersLog) && latestSub.answersLog.length > 0) {
           localLogSub = latestSub;
@@ -1506,7 +1720,7 @@
           localLogSub = matches.find(m => m.subCode && m.subCode === latestSub.subCode && Array.isArray(m.answersLog) && m.answersLog.length > 0);
         }
 
-        userAnswersLog = localLogSub ? localLogSub.answersLog : buildUserAnswersFromLookup(latestSub.correctCount || latestSub.wrongSummary || '');
+        userAnswersLog = localLogSub ? localLogSub.answersLog : buildUserAnswersFromLookup(latestSub.correctCount || latestSub.wrongSummary || '', rawBank);
 
         let mcqScore = 0, tfScore = 0, mcqCorrectCount = 0, tfFullCorrectCount = 0;
         userAnswersLog.forEach(log => {
@@ -1525,7 +1739,7 @@
         document.getElementById('result-screen').classList.remove('hidden');
 
         document.getElementById('res-name').innerText = latestSub.name || name;
-        document.getElementById('res-class').innerText = latestSub.className || sClass;
+        document.getElementById('res-class').innerText = `${latestSub.className || sClass} • Mã đề ${currentCode}`;
         document.getElementById('res-score').innerText = `${cleanScore10} / 10`;
         document.getElementById('res-mcq-score').innerText = `${mcqScore.toFixed(2)}/6.0 (${mcqCorrectCount}/24 câu)`;
         document.getElementById('res-tf-score').innerText = `${tfScore.toFixed(2)}/4.0 (${tfFullCorrectCount}/4 câu)`;
@@ -1567,7 +1781,7 @@
       html2canvas(target, { scale: 2, useCORS: true, backgroundColor: '#ffffff' }).then(canvas => {
         if (reviewContainer && !wasHidden) reviewContainer.classList.remove('hidden');
         const link = document.createElement('a');
-        link.download = `KetQua_KTTX4_KTPL12_${(studentInfo.name || 'HocSinh').replace(/\s+/g, '_')}.png`;
+        link.download = `KetQua_KTTX4_Ma${currentCode}_KTPL12_${(studentInfo.name || 'HocSinh').replace(/\s+/g, '_')}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }).catch(err => {
@@ -1578,6 +1792,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       // Giữ lớp trống để học sinh chủ động chọn đúng lớp của mình
+      updateMaDeBox();
     });
   </script>
 </body>

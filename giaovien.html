@@ -699,7 +699,7 @@
     }
 
 
-const EXAM_BANK_KTTX4 = [
+const EXAM_BANK_KTTX4_BASE = [
   {
     "qNum": 1,
     "q": "Một quốc gia có tốc độ tăng GDP cao trong nhiều năm nhưng tỉ lệ hộ nghèo và bất bình đẳng thu nhập vẫn tăng. Nhận định nào sau đây đúng về quốc gia này?",
@@ -1120,7 +1120,117 @@ const EXAM_BANK_KTTX4 = [
       }
     ]
   }
-];
+];;
+
+    function kttx4Mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function kttx4SeededShuffle(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = out[i];
+        out[i] = out[j];
+        out[j] = tmp;
+      }
+      return out;
+    }
+
+    function buildKttx4Banks(mcqList, tfList) {
+      const codes = ['121', '122', '123', '124', '125', '126', '127', '128'];
+      const subLabels = ['a', 'b', 'c', 'd'];
+      const banks = {};
+
+      // Group MCQs keeping shared-passage pairs strictly adjacent and in order
+      const units = [];
+      for (let i = 0; i < mcqList.length; i++) {
+        if (i + 1 < mcqList.length && mcqList[i].passage && mcqList[i].passage === mcqList[i + 1].passage) {
+          units.push([mcqList[i], mcqList[i + 1]]);
+          i++;
+        } else {
+          units.push([mcqList[i]]);
+        }
+      }
+
+      codes.forEach((code, codeIdx) => {
+        const items = [];
+        if (codeIdx === 0) {
+          // Canonical master code 121
+          mcqList.forEach((q, idx) => {
+            const entry = { qNum: idx + 1, type: 'mcq' };
+            if (q.passage) entry.passage = q.passage;
+            entry.q = q.q;
+            entry.options = q.options.slice();
+            entry.answer = q.answer;
+            entry.exp = q.exp;
+            items.push(entry);
+          });
+          tfList.forEach((q, idx) => {
+            items.push({
+              qNum: 24 + idx + 1,
+              type: 'true_false',
+              passage: q.passage,
+              q: q.q,
+              items: q.items.map(it => ({
+                label: it.label,
+                text: it.text,
+                correct: it.correct,
+                exp: it.exp
+              }))
+            });
+          });
+        } else {
+          const rng = kttx4Mulberry32(402026 + codeIdx * 7919);
+          const shuffledUnits = kttx4SeededShuffle(units, rng);
+          let qNum = 1;
+          shuffledUnits.forEach(unit => {
+            unit.forEach(q => {
+              const mappedOpts = kttx4SeededShuffle(
+                q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer })),
+                rng
+              );
+              const entry = { qNum: qNum++, type: 'mcq' };
+              if (q.passage) entry.passage = q.passage;
+              entry.q = q.q;
+              entry.options = mappedOpts.map(o => o.text);
+              entry.answer = mappedOpts.findIndex(o => o.isCorrect);
+              entry.exp = q.exp;
+              items.push(entry);
+            });
+          });
+
+          const shuffledTf = kttx4SeededShuffle(tfList, rng);
+          shuffledTf.forEach((q, idx) => {
+            const shuffledSubs = kttx4SeededShuffle(q.items, rng);
+            items.push({
+              qNum: 24 + idx + 1,
+              type: 'true_false',
+              passage: q.passage,
+              q: q.q,
+              items: shuffledSubs.map((it, sIdx) => ({
+                label: subLabels[sIdx],
+                text: it.text,
+                correct: it.correct,
+                exp: it.exp
+              }))
+            });
+          });
+        }
+        banks[code] = items;
+      });
+      return banks;
+    }
+
+const EXAM_BANKS_KTTX4 = buildKttx4Banks(EXAM_BANK_KTTX4_BASE.slice(0, 24), EXAM_BANK_KTTX4_BASE.slice(24, 28));
+const EXAM_BANK_KTTX4 = EXAM_BANKS_KTTX4['121'];
 
 const EXAM_BANKS_KTTX3 = {
  "121": [
@@ -7031,8 +7141,8 @@ const EXAM_BANK_BAI7 = [
       if (!modal || !bodyEl) return;
       if (copyBtn) copyBtn.innerText = 'Sao chép câu sai & lời giải';
 
-      let bank = (lessonKey === 'kttx4') ? EXAM_BANK_KTTX4 : (lessonKey === 'kttx3') ? (EXAM_BANKS_KTTX3[((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121'] || EXAM_BANKS_KTTX3['121']) : (lessonKey === 'hk1') ? EXAM_BANK_HK1 : (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
-      let lessonTitle = (lessonKey === 'kttx4') ? 'Kiểm tra thường xuyên 4 (KTTX 4 - Ôn tập 2 cuối HK1)' : (lessonKey === 'kttx3') ? ('Kiểm tra thường xuyên 3 (KTTX 3) - Mã đề ' + (((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121')) : (lessonKey === 'hk1') ? 'Đề Ôn Tập Học Kì I (Bài 1 - Bài 7)' : (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
+      let bank = (lessonKey === 'kttx4') ? (EXAM_BANKS_KTTX4[((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121'] || EXAM_BANKS_KTTX4['121']) : (lessonKey === 'kttx3') ? (EXAM_BANKS_KTTX3[((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121'] || EXAM_BANKS_KTTX3['121']) : (lessonKey === 'hk1') ? EXAM_BANK_HK1 : (lessonKey === 'kttx2') ? EXAM_BANK_KTTX2 : (lessonKey === 'ktpl' ? EXAM_BANK_KTPL : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? EXAM_BANK_BAI7 : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? EXAM_BANK_BAI6 : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? EXAM_BANK_BAI5 : EXAM_BANK_KTTX1);
+      let lessonTitle = (lessonKey === 'kttx4') ? ('Kiểm tra thường xuyên 4 (KTTX 4 - Ôn tập 2 cuối HK1) - Mã đề ' + (((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121')) : (lessonKey === 'kttx3') ? ('Kiểm tra thường xuyên 3 (KTTX 3) - Mã đề ' + (((String(wrongText || '').match(/Mã\s*(12[1-8])/) || [])[1]) || '121')) : (lessonKey === 'hk1') ? 'Đề Ôn Tập Học Kì I (Bài 1 - Bài 7)' : (lessonKey === 'kttx2') ? 'Kiểm Tra Thường Xuyên 2 (KTTX 2)' : (lessonKey === 'ktpl' ? 'Đề Ôn Tập Giữa HK1 - Môn KTPL' : (lessonKey === 7 || lessonKey === '7' || lessonKey === 'B7') ? 'Bài 7: Quản lí thu, chi trong gia đình' : (lessonKey === 6 || lessonKey === '6' || lessonKey === 'B6') ? 'Bài 6: Trách nhiệm xã hội của doanh nghiệp' : (lessonKey === 5 || lessonKey === '5' || lessonKey === 'B5') ? 'Bài 5: Lập kế hoạch kinh doanh' : 'Kiểm Tra Thường Xuyên 1 (KTTX 1)');
 
       if (nameEl) nameEl.innerText = studentName;
       if (metaEl) metaEl.innerText = 'Lớp: ' + className + ' • ' + lessonTitle + ' • ' + (wrongText || 'Chi tiết');
@@ -7626,7 +7736,7 @@ const EXAM_BANK_BAI7 = [
             <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold">${item.stt}</td>
             <td class="py-2.5 px-2 text-center font-mono text-[11px] text-slate-500">${item.studentId || '-'}</td>
             <td class="py-2.5 px-3 font-semibold ${item.isDone ? 'text-slate-800 hover:text-indigo-700 cursor-pointer' : 'text-slate-600'}" onclick="openStudentHistoryModal('${safeItemName}', '${safeItemClass}')">${item.name} ${assignBtn}${(() => {
-              if (currentActiveLessonId !== 'kttx3' || !item.isDone) return '';
+              if ((currentActiveLessonId !== 'kttx3' && currentActiveLessonId !== 'kttx4') || !item.isDone) return '';
               const mMa = (String(item.subCode || '') + ' ' + String(item.correctCount || '') + ' ' + String(item.lesson || '')).match(/M(?:ã đề|ã)?\s*(12[1-8])/i);
               return mMa ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded font-black">Mã ${mMa[1]}</span>` : '';
             })()}</td>
